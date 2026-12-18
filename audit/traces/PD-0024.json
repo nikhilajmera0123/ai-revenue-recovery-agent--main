@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0024",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:18:49.249906+00:00",
+    "input": {
+      "scenario_id": "PD-0024",
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "scenario_id": "PD-0024",
+      "should_investigate": true,
+      "at_risk_amount_inr": 42000,
+      "signal_summary": "Payment success rate dropped for Card via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0024",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:18:49.997581+00:00",
+    "input": {
+      "scenario_id": "PD-0024",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "Card",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Card via ICICI"
+    },
+    "output": {
+      "diagnosis": "ICICI gateway server error",
+      "confidence": "high",
+      "reasoning": "The SERVER_ERROR code indicates a 5xx response from ICICI\u2019s payment gateway, causing a drop in card transaction success rate."
+    },
+    "rationale": "The SERVER_ERROR code indicates a 5xx response from ICICI\u2019s payment gateway, causing a drop in card transaction success rate."
+  },
+  {
+    "scenario_id": "PD-0024",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:18:50.686943+00:00",
+    "input": {
+      "scenario_id": "PD-0024",
+      "diagnose_result": {
+        "diagnosis": "ICICI gateway server error",
+        "confidence": "high",
+        "reasoning": "The SERVER_ERROR code indicates a 5xx response from ICICI\u2019s payment gateway, causing a drop in card transaction success rate."
+      },
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The ICICI gateway is returning a 5xx SERVER_ERROR, indicating a server-side failure; routing traffic to an alternate gateway will bypass the degraded endpoint and restore transaction success."
+    },
+    "rationale": "The ICICI gateway is returning a 5xx SERVER_ERROR, indicating a server-side failure; routing traffic to an alternate gateway will bypass the degraded endpoint and restore transaction success."
+  },
+  {
+    "scenario_id": "PD-0024",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:18:50.686960+00:00",
+    "input": {
+      "scenario_id": "PD-0024",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0024",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:18:50.686990+00:00",
+    "input": {
+      "scenario_id": "PD-0024",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0024-route_to_alternate_gateway",
+      "amount_recovered_inr": 42000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0024",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:18:50.687000+00:00",
+    "input": {
+      "scenario_id": "PD-0024",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 42000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0024",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:18:50.687004+00:00",
+    "input": {
+      "scenario_id": "PD-0024",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 42000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0024",
+      "at_risk_amount_inr": 42000,
+      "amount_recovered_inr": 42000,
+      "diagnosis": "ICICI gateway server error",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

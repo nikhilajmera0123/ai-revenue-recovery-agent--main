@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0001",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:16:29.792396+00:00",
+    "input": {
+      "scenario_id": "PD-0001",
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "scenario_id": "PD-0001",
+      "should_investigate": true,
+      "at_risk_amount_inr": 42000,
+      "signal_summary": "Payment success rate dropped for UPI via Yes Bank"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0001",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:16:30.873325+00:00",
+    "input": {
+      "scenario_id": "PD-0001",
+      "affected_segment": {
+        "bank": "Yes Bank",
+        "method": "UPI",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via Yes Bank"
+    },
+    "output": {
+      "diagnosis": "Bad request due to missing/invalid UPI parameters",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side validation failure, most likely caused by missing or malformed UPI fields (e.g., VPA, transaction amount, or signature) after a recent API change from Yes Bank."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates a client\u2011side validation failure, most likely caused by missing or malformed UPI fields (e.g., VPA, transaction amount, or signature) after a recent API change from Yes Bank."
+  },
+  {
+    "scenario_id": "PD-0001",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:16:31.626596+00:00",
+    "input": {
+      "scenario_id": "PD-0001",
+      "diagnose_result": {
+        "diagnosis": "Bad request due to missing/invalid UPI parameters",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side validation failure, most likely caused by missing or malformed UPI fields (e.g., VPA, transaction amount, or signature) after a recent API change from Yes Bank."
+      },
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The error is a client\u2011side BAD_REQUEST due to missing or malformed UPI parameters, so the merchant must correct their request payload rather than routing or retrying."
+    },
+    "rationale": "The error is a client\u2011side BAD_REQUEST due to missing or malformed UPI parameters, so the merchant must correct their request payload rather than routing or retrying."
+  },
+  {
+    "scenario_id": "PD-0001",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:16:31.626619+00:00",
+    "input": {
+      "scenario_id": "PD-0001",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0001",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:16:31.626689+00:00",
+    "input": {
+      "scenario_id": "PD-0001",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0001-notify_merchant_only",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0001",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:16:31.626706+00:00",
+    "input": {
+      "scenario_id": "PD-0001",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0001",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:16:31.626713+00:00",
+    "input": {
+      "scenario_id": "PD-0001",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0001",
+      "at_risk_amount_inr": 42000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Bad request due to missing/invalid UPI parameters",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

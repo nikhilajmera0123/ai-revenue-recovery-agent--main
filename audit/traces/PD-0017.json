@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0017",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:18:06.552063+00:00",
+    "input": {
+      "scenario_id": "PD-0017",
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "scenario_id": "PD-0017",
+      "should_investigate": true,
+      "at_risk_amount_inr": 15000,
+      "signal_summary": "Payment success rate dropped for Netbanking via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0017",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:18:07.478075+00:00",
+    "input": {
+      "scenario_id": "PD-0017",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "Netbanking",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via ICICI"
+    },
+    "output": {
+      "diagnosis": "Malformed request to ICICI Netbanking API",
+      "confidence": "high",
+      "reasoning": "BAD_REQUEST_ERROR indicates a client-side request error, likely due to missing or incorrect parameters in the payload sent to ICICI's netbanking endpoint."
+    },
+    "rationale": "BAD_REQUEST_ERROR indicates a client-side request error, likely due to missing or incorrect parameters in the payload sent to ICICI's netbanking endpoint."
+  },
+  {
+    "scenario_id": "PD-0017",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:18:07.938058+00:00",
+    "input": {
+      "scenario_id": "PD-0017",
+      "diagnose_result": {
+        "diagnosis": "Malformed request to ICICI Netbanking API",
+        "confidence": "high",
+        "reasoning": "BAD_REQUEST_ERROR indicates a client-side request error, likely due to missing or incorrect parameters in the payload sent to ICICI's netbanking endpoint."
+      },
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The error is a client\u2011side BAD_REQUEST from ICICI\u2019s API, indicating malformed request parameters; automated routing or retry would not resolve the issue, so the merchant must correct the payload."
+    },
+    "rationale": "The error is a client\u2011side BAD_REQUEST from ICICI\u2019s API, indicating malformed request parameters; automated routing or retry would not resolve the issue, so the merchant must correct the payload."
+  },
+  {
+    "scenario_id": "PD-0017",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:18:07.938077+00:00",
+    "input": {
+      "scenario_id": "PD-0017",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0017",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:18:07.938131+00:00",
+    "input": {
+      "scenario_id": "PD-0017",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0017-notify_merchant_only",
+      "amount_recovered_inr": 15000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0017",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:18:07.938145+00:00",
+    "input": {
+      "scenario_id": "PD-0017",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 15000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0017",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:18:07.938150+00:00",
+    "input": {
+      "scenario_id": "PD-0017",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 15000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0017",
+      "at_risk_amount_inr": 15000,
+      "amount_recovered_inr": 15000,
+      "diagnosis": "Malformed request to ICICI Netbanking API",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

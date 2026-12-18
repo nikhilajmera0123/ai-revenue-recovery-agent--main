@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0051",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:21:34.626463+00:00",
+    "input": {
+      "scenario_id": "PD-0051",
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "scenario_id": "PD-0051",
+      "should_investigate": true,
+      "at_risk_amount_inr": 15000,
+      "signal_summary": "Payment success rate dropped for Wallet via Yes Bank"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0051",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:21:35.653643+00:00",
+    "input": {
+      "scenario_id": "PD-0051",
+      "affected_segment": {
+        "bank": "Yes Bank",
+        "method": "Wallet",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via Yes Bank"
+    },
+    "output": {
+      "diagnosis": "Yes Bank wallet API server error",
+      "confidence": "high",
+      "reasoning": "The SERVER_ERROR code indicates a server-side failure in Yes Bank\u2019s wallet endpoint, causing the drop in payment success rate for that segment."
+    },
+    "rationale": "The SERVER_ERROR code indicates a server-side failure in Yes Bank\u2019s wallet endpoint, causing the drop in payment success rate for that segment."
+  },
+  {
+    "scenario_id": "PD-0051",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:21:36.347895+00:00",
+    "input": {
+      "scenario_id": "PD-0051",
+      "diagnose_result": {
+        "diagnosis": "Yes Bank wallet API server error",
+        "confidence": "high",
+        "reasoning": "The SERVER_ERROR code indicates a server-side failure in Yes Bank\u2019s wallet endpoint, causing the drop in payment success rate for that segment."
+      },
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The issue is a server-side failure in Yes Bank\u2019s wallet endpoint, so routing payments to an alternate gateway for that bank will mitigate the degradation."
+    },
+    "rationale": "The issue is a server-side failure in Yes Bank\u2019s wallet endpoint, so routing payments to an alternate gateway for that bank will mitigate the degradation."
+  },
+  {
+    "scenario_id": "PD-0051",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:21:36.347913+00:00",
+    "input": {
+      "scenario_id": "PD-0051",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0051",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:21:36.347946+00:00",
+    "input": {
+      "scenario_id": "PD-0051",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0051-route_to_alternate_gateway",
+      "amount_recovered_inr": 15000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0051",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:21:36.347985+00:00",
+    "input": {
+      "scenario_id": "PD-0051",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 15000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0051",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:21:36.347990+00:00",
+    "input": {
+      "scenario_id": "PD-0051",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 15000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0051",
+      "at_risk_amount_inr": 15000,
+      "amount_recovered_inr": 15000,
+      "diagnosis": "Yes Bank wallet API server error",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

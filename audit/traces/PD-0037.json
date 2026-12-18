@@ -1,0 +1,136 @@
+[
+  {
+    "scenario_id": "PD-0037",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:20:07.810651+00:00",
+    "input": {
+      "scenario_id": "PD-0037",
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "scenario_id": "PD-0037",
+      "should_investigate": true,
+      "at_risk_amount_inr": 42000,
+      "signal_summary": "Payment success rate dropped for Netbanking via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0037",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:20:08.572002+00:00",
+    "input": {
+      "scenario_id": "PD-0037",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "Netbanking",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via IDFC First"
+    },
+    "output": {
+      "diagnosis": "IDFC First netbanking gateway outage",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR indicates failures originating from the IDFC First netbanking gateway, causing a drop in success rate for that bank."
+    },
+    "rationale": "The GATEWAY_ERROR indicates failures originating from the IDFC First netbanking gateway, causing a drop in success rate for that bank."
+  },
+  {
+    "scenario_id": "PD-0037",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:20:09.176660+00:00",
+    "input": {
+      "scenario_id": "PD-0037",
+      "diagnose_result": {
+        "diagnosis": "IDFC First netbanking gateway outage",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR indicates failures originating from the IDFC First netbanking gateway, causing a drop in success rate for that bank."
+      },
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The IDFC First netbanking gateway is experiencing an outage, so routing the transaction to an alternate gateway will restore service for affected customers."
+    },
+    "rationale": "The IDFC First netbanking gateway is experiencing an outage, so routing the transaction to an alternate gateway will restore service for affected customers."
+  },
+  {
+    "scenario_id": "PD-0037",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:20:09.176683+00:00",
+    "input": {
+      "scenario_id": "PD-0037",
+      "is_fraud_flagged": true,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": true,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "fraud_flagged"
+    },
+    "rationale": "Gate decision: fraud_flagged; final_action=notify_merchant_only; should_escalate=True."
+  },
+  {
+    "scenario_id": "PD-0037",
+    "stage": "escalate",
+    "timestamp": "2026-08-29T03:20:09.176688+00:00",
+    "input": {
+      "scenario_id": "PD-0037",
+      "final_action": "notify_merchant_only",
+      "should_escalate": true
+    },
+    "output": {
+      "status": "escalated",
+      "notification_sent": true,
+      "notification_stub": "Merchant notified: manual review required for PD-0037 (reason: fraud_flagged)",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to escalate based on gate decision (fraud_flagged)."
+  },
+  {
+    "scenario_id": "PD-0037",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:20:09.176699+00:00",
+    "input": {
+      "scenario_id": "PD-0037",
+      "stage_status": "escalated"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": true,
+      "amount_recovered_inr": 0,
+      "final_status": "escalated"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0037",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:20:09.176703+00:00",
+    "input": {
+      "scenario_id": "PD-0037",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": true,
+        "amount_recovered_inr": 0,
+        "final_status": "escalated"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0037",
+      "at_risk_amount_inr": 42000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "IDFC First netbanking gateway outage",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": true,
+      "gate_reason": "fraud_flagged",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": true
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

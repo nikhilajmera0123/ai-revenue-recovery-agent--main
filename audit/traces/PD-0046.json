@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0046",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:21:04.354755+00:00",
+    "input": {
+      "scenario_id": "PD-0046",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0046",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for UPI via HDFC"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0046",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:21:05.241531+00:00",
+    "input": {
+      "scenario_id": "PD-0046",
+      "affected_segment": {
+        "bank": "HDFC",
+        "method": "UPI",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via HDFC"
+    },
+    "output": {
+      "diagnosis": "HDFC UPI API rejecting requests due to malformed payload",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side request issue; a recent change in HDFC\u2019s UPI API or payload format is causing Razorpay\u2019s UPI requests to be rejected, leading to the drop in success rate."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates a client\u2011side request issue; a recent change in HDFC\u2019s UPI API or payload format is causing Razorpay\u2019s UPI requests to be rejected, leading to the drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0046",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:21:05.957625+00:00",
+    "input": {
+      "scenario_id": "PD-0046",
+      "diagnose_result": {
+        "diagnosis": "HDFC UPI API rejecting requests due to malformed payload",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side request issue; a recent change in HDFC\u2019s UPI API or payload format is causing Razorpay\u2019s UPI requests to be rejected, leading to the drop in success rate."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The issue is a client\u2011side malformed payload causing HDFC UPI API to reject requests; automated routing or retries will not resolve it, so the merchant must correct the payload format."
+    },
+    "rationale": "The issue is a client\u2011side malformed payload causing HDFC UPI API to reject requests; automated routing or retries will not resolve it, so the merchant must correct the payload format."
+  },
+  {
+    "scenario_id": "PD-0046",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:21:05.957650+00:00",
+    "input": {
+      "scenario_id": "PD-0046",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0046",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:21:05.957763+00:00",
+    "input": {
+      "scenario_id": "PD-0046",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0046-notify_merchant_only",
+      "amount_recovered_inr": 120000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0046",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:21:05.957800+00:00",
+    "input": {
+      "scenario_id": "PD-0046",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 120000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0046",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:21:05.957805+00:00",
+    "input": {
+      "scenario_id": "PD-0046",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 120000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0046",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 120000,
+      "diagnosis": "HDFC UPI API rejecting requests due to malformed payload",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

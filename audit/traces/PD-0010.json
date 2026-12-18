@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0010",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:17:24.749299+00:00",
+    "input": {
+      "scenario_id": "PD-0010",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0010",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for Netbanking via HDFC"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0010",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:17:25.553374+00:00",
+    "input": {
+      "scenario_id": "PD-0010",
+      "affected_segment": {
+        "bank": "HDFC",
+        "method": "Netbanking",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via HDFC"
+    },
+    "output": {
+      "diagnosis": "HDFC Netbanking API outage",
+      "confidence": "high",
+      "reasoning": "SERVER_ERROR indicates a server-side failure from HDFC\u2019s netbanking endpoint, causing transaction failures for that bank-method combination."
+    },
+    "rationale": "SERVER_ERROR indicates a server-side failure from HDFC\u2019s netbanking endpoint, causing transaction failures for that bank-method combination."
+  },
+  {
+    "scenario_id": "PD-0010",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:17:26.304525+00:00",
+    "input": {
+      "scenario_id": "PD-0010",
+      "diagnose_result": {
+        "diagnosis": "HDFC Netbanking API outage",
+        "confidence": "high",
+        "reasoning": "SERVER_ERROR indicates a server-side failure from HDFC\u2019s netbanking endpoint, causing transaction failures for that bank-method combination."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The HDFC Netbanking API is experiencing a server-side outage, so routing the transaction to an alternate gateway will bypass the degraded endpoint and restore service."
+    },
+    "rationale": "The HDFC Netbanking API is experiencing a server-side outage, so routing the transaction to an alternate gateway will bypass the degraded endpoint and restore service."
+  },
+  {
+    "scenario_id": "PD-0010",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:17:26.304543+00:00",
+    "input": {
+      "scenario_id": "PD-0010",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0010",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:17:26.304571+00:00",
+    "input": {
+      "scenario_id": "PD-0010",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0010-route_to_alternate_gateway",
+      "amount_recovered_inr": 120000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0010",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:17:26.304586+00:00",
+    "input": {
+      "scenario_id": "PD-0010",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 120000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0010",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:17:26.304590+00:00",
+    "input": {
+      "scenario_id": "PD-0010",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 120000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0010",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 120000,
+      "diagnosis": "HDFC Netbanking API outage",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

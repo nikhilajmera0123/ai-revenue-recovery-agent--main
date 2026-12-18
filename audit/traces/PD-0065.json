@@ -1,0 +1,136 @@
+[
+  {
+    "scenario_id": "PD-0065",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:22:57.251267+00:00",
+    "input": {
+      "scenario_id": "PD-0065",
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "scenario_id": "PD-0065",
+      "should_investigate": true,
+      "at_risk_amount_inr": 15000,
+      "signal_summary": "Payment success rate dropped for Wallet via Kotak"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0065",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:22:57.967978+00:00",
+    "input": {
+      "scenario_id": "PD-0065",
+      "affected_segment": {
+        "bank": "Kotak",
+        "method": "Wallet",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via Kotak"
+    },
+    "output": {
+      "diagnosis": "Kotak wallet gateway outage",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR across all Kotak wallet transactions indicates a failure in Kotak\u2019s wallet gateway integration, causing a widespread drop in success rate."
+    },
+    "rationale": "The GATEWAY_ERROR across all Kotak wallet transactions indicates a failure in Kotak\u2019s wallet gateway integration, causing a widespread drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0065",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:22:58.547067+00:00",
+    "input": {
+      "scenario_id": "PD-0065",
+      "diagnose_result": {
+        "diagnosis": "Kotak wallet gateway outage",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR across all Kotak wallet transactions indicates a failure in Kotak\u2019s wallet gateway integration, causing a widespread drop in success rate."
+      },
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Kotak wallet gateway is down, so routing transactions to an alternate gateway will restore service and mitigate the exposure."
+    },
+    "rationale": "The Kotak wallet gateway is down, so routing transactions to an alternate gateway will restore service and mitigate the exposure."
+  },
+  {
+    "scenario_id": "PD-0065",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:22:58.547084+00:00",
+    "input": {
+      "scenario_id": "PD-0065",
+      "is_fraud_flagged": true,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": true,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "fraud_flagged"
+    },
+    "rationale": "Gate decision: fraud_flagged; final_action=notify_merchant_only; should_escalate=True."
+  },
+  {
+    "scenario_id": "PD-0065",
+    "stage": "escalate",
+    "timestamp": "2026-08-29T03:22:58.547090+00:00",
+    "input": {
+      "scenario_id": "PD-0065",
+      "final_action": "notify_merchant_only",
+      "should_escalate": true
+    },
+    "output": {
+      "status": "escalated",
+      "notification_sent": true,
+      "notification_stub": "Merchant notified: manual review required for PD-0065 (reason: fraud_flagged)",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to escalate based on gate decision (fraud_flagged)."
+  },
+  {
+    "scenario_id": "PD-0065",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:22:58.547102+00:00",
+    "input": {
+      "scenario_id": "PD-0065",
+      "stage_status": "escalated"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": true,
+      "amount_recovered_inr": 0,
+      "final_status": "escalated"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0065",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:22:58.547107+00:00",
+    "input": {
+      "scenario_id": "PD-0065",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": true,
+        "amount_recovered_inr": 0,
+        "final_status": "escalated"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0065",
+      "at_risk_amount_inr": 15000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Kotak wallet gateway outage",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": true,
+      "gate_reason": "fraud_flagged",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": true
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

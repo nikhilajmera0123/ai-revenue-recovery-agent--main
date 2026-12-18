@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0060",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:22:27.981014+00:00",
+    "input": {
+      "scenario_id": "PD-0060",
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "scenario_id": "PD-0060",
+      "should_investigate": true,
+      "at_risk_amount_inr": 610000,
+      "signal_summary": "Payment success rate dropped for Wallet via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0060",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:22:28.798713+00:00",
+    "input": {
+      "scenario_id": "PD-0060",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "Wallet",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via ICICI"
+    },
+    "output": {
+      "diagnosis": "Wallet integration sending malformed requests to ICICI",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates client\u2011side request issues, pointing to incorrect or missing parameters in the wallet payload sent to ICICI."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates client\u2011side request issues, pointing to incorrect or missing parameters in the wallet payload sent to ICICI."
+  },
+  {
+    "scenario_id": "PD-0060",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:22:29.427480+00:00",
+    "input": {
+      "scenario_id": "PD-0060",
+      "diagnose_result": {
+        "diagnosis": "Wallet integration sending malformed requests to ICICI",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates client\u2011side request issues, pointing to incorrect or missing parameters in the wallet payload sent to ICICI."
+      },
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The issue is a client\u2011side malformed request from the wallet integration to ICICI, requiring merchant configuration fixes rather than automated routing or retry."
+    },
+    "rationale": "The issue is a client\u2011side malformed request from the wallet integration to ICICI, requiring merchant configuration fixes rather than automated routing or retry."
+  },
+  {
+    "scenario_id": "PD-0060",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:22:29.427496+00:00",
+    "input": {
+      "scenario_id": "PD-0060",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0060",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:22:29.427520+00:00",
+    "input": {
+      "scenario_id": "PD-0060",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0060-notify_merchant_only",
+      "amount_recovered_inr": 610000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0060",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:22:29.427530+00:00",
+    "input": {
+      "scenario_id": "PD-0060",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 610000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0060",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:22:29.427533+00:00",
+    "input": {
+      "scenario_id": "PD-0060",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 610000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0060",
+      "at_risk_amount_inr": 610000,
+      "amount_recovered_inr": 610000,
+      "diagnosis": "Wallet integration sending malformed requests to ICICI",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0033",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:19:42.654625+00:00",
+    "input": {
+      "scenario_id": "PD-0033",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0033",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0033",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:19:44.447081+00:00",
+    "input": {
+      "scenario_id": "PD-0033",
+      "affected_segment": {
+        "bank": "Yes Bank",
+        "method": "Netbanking",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank"
+    },
+    "output": {
+      "diagnosis": "Yes Bank gateway outage",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR across all Yes Bank netbanking transactions indicates a failure at the bank\u2019s payment gateway, causing the drop in success rate."
+    },
+    "rationale": "The GATEWAY_ERROR across all Yes Bank netbanking transactions indicates a failure at the bank\u2019s payment gateway, causing the drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0033",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:19:44.958575+00:00",
+    "input": {
+      "scenario_id": "PD-0033",
+      "diagnose_result": {
+        "diagnosis": "Yes Bank gateway outage",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR across all Yes Bank netbanking transactions indicates a failure at the bank\u2019s payment gateway, causing the drop in success rate."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The failure is isolated to Yes Bank\u2019s gateway; routing transactions to an alternate gateway will restore service while the bank\u2019s gateway is down."
+    },
+    "rationale": "The failure is isolated to Yes Bank\u2019s gateway; routing transactions to an alternate gateway will restore service while the bank\u2019s gateway is down."
+  },
+  {
+    "scenario_id": "PD-0033",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:19:44.958593+00:00",
+    "input": {
+      "scenario_id": "PD-0033",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0033",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:19:44.958625+00:00",
+    "input": {
+      "scenario_id": "PD-0033",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0033-route_to_alternate_gateway",
+      "amount_recovered_inr": 120000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0033",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:19:44.958652+00:00",
+    "input": {
+      "scenario_id": "PD-0033",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 120000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0033",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:19:44.958657+00:00",
+    "input": {
+      "scenario_id": "PD-0033",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 120000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0033",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 120000,
+      "diagnosis": "Yes Bank gateway outage",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0047",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:21:10.468567+00:00",
+    "input": {
+      "scenario_id": "PD-0047",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0047",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for Netbanking via HDFC"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0047",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:21:11.428953+00:00",
+    "input": {
+      "scenario_id": "PD-0047",
+      "affected_segment": {
+        "bank": "HDFC",
+        "method": "Netbanking",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via HDFC"
+    },
+    "output": {
+      "diagnosis": "HDFC API validation failure due to malformed request payload",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; the sudden drop in Netbanking success for HDFC points to our requests being rejected by HDFC\u2019s API, likely due to recent changes in their validation rules or our payload format."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; the sudden drop in Netbanking success for HDFC points to our requests being rejected by HDFC\u2019s API, likely due to recent changes in their validation rules or our payload format."
+  },
+  {
+    "scenario_id": "PD-0047",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:21:12.071144+00:00",
+    "input": {
+      "scenario_id": "PD-0047",
+      "diagnose_result": {
+        "diagnosis": "HDFC API validation failure due to malformed request payload",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; the sudden drop in Netbanking success for HDFC points to our requests being rejected by HDFC\u2019s API, likely due to recent changes in their validation rules or our payload format."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The error is a client\u2011side BAD_REQUEST due to malformed payload; automated routing cannot fix it, so the merchant must correct the request format."
+    },
+    "rationale": "The error is a client\u2011side BAD_REQUEST due to malformed payload; automated routing cannot fix it, so the merchant must correct the request format."
+  },
+  {
+    "scenario_id": "PD-0047",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:21:12.071160+00:00",
+    "input": {
+      "scenario_id": "PD-0047",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0047",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:21:12.071189+00:00",
+    "input": {
+      "scenario_id": "PD-0047",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0047-notify_merchant_only",
+      "amount_recovered_inr": 120000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0047",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:21:12.071200+00:00",
+    "input": {
+      "scenario_id": "PD-0047",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 120000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0047",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:21:12.071204+00:00",
+    "input": {
+      "scenario_id": "PD-0047",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 120000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0047",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 120000,
+      "diagnosis": "HDFC API validation failure due to malformed request payload",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0040",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:20:27.152238+00:00",
+    "input": {
+      "scenario_id": "PD-0040",
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "scenario_id": "PD-0040",
+      "should_investigate": true,
+      "at_risk_amount_inr": 470000,
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0040",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:20:28.888486+00:00",
+    "input": {
+      "scenario_id": "PD-0040",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "EMI",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis EMI gateway failure",
+      "confidence": "high",
+      "reasoning": "The error code GATEWAY_ERROR for EMI transactions via Axis indicates a failure in the payment gateway integration, causing a drop in success rate."
+    },
+    "rationale": "The error code GATEWAY_ERROR for EMI transactions via Axis indicates a failure in the payment gateway integration, causing a drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0040",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:20:29.352338+00:00",
+    "input": {
+      "scenario_id": "PD-0040",
+      "diagnose_result": {
+        "diagnosis": "Axis EMI gateway failure",
+        "confidence": "high",
+        "reasoning": "The error code GATEWAY_ERROR for EMI transactions via Axis indicates a failure in the payment gateway integration, causing a drop in success rate."
+      },
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Axis EMI gateway is down, so routing EMI transactions to an alternate gateway will restore success rates and mitigate the exposure."
+    },
+    "rationale": "The Axis EMI gateway is down, so routing EMI transactions to an alternate gateway will restore success rates and mitigate the exposure."
+  },
+  {
+    "scenario_id": "PD-0040",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:20:29.352354+00:00",
+    "input": {
+      "scenario_id": "PD-0040",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0040",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:20:29.352377+00:00",
+    "input": {
+      "scenario_id": "PD-0040",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0040-route_to_alternate_gateway",
+      "amount_recovered_inr": 470000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0040",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:20:29.352386+00:00",
+    "input": {
+      "scenario_id": "PD-0040",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 470000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0040",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:20:29.352389+00:00",
+    "input": {
+      "scenario_id": "PD-0040",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 470000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0040",
+      "at_risk_amount_inr": 470000,
+      "amount_recovered_inr": 470000,
+      "diagnosis": "Axis EMI gateway failure",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

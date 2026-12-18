@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0006",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:17:00.397814+00:00",
+    "input": {
+      "scenario_id": "PD-0006",
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "scenario_id": "PD-0006",
+      "should_investigate": true,
+      "at_risk_amount_inr": 87000,
+      "signal_summary": "Payment success rate dropped for EMI via Yes Bank"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0006",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:17:01.089544+00:00",
+    "input": {
+      "scenario_id": "PD-0006",
+      "affected_segment": {
+        "bank": "Yes Bank",
+        "method": "EMI",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via Yes Bank"
+    },
+    "output": {
+      "diagnosis": "Yes Bank EMI API timeout due to high latency",
+      "confidence": "high",
+      "reasoning": "The TIMEOUT error for EMI transactions via Yes Bank indicates the Yes Bank EMI endpoint is responding too slowly or is overloaded, causing transaction failures."
+    },
+    "rationale": "The TIMEOUT error for EMI transactions via Yes Bank indicates the Yes Bank EMI endpoint is responding too slowly or is overloaded, causing transaction failures."
+  },
+  {
+    "scenario_id": "PD-0006",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:17:01.733473+00:00",
+    "input": {
+      "scenario_id": "PD-0006",
+      "diagnose_result": {
+        "diagnosis": "Yes Bank EMI API timeout due to high latency",
+        "confidence": "high",
+        "reasoning": "The TIMEOUT error for EMI transactions via Yes Bank indicates the Yes Bank EMI endpoint is responding too slowly or is overloaded, causing transaction failures."
+      },
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Yes Bank EMI endpoint is timing out, indicating a specific bank gateway degradation; routing to an alternate gateway will mitigate the issue."
+    },
+    "rationale": "The Yes Bank EMI endpoint is timing out, indicating a specific bank gateway degradation; routing to an alternate gateway will mitigate the issue."
+  },
+  {
+    "scenario_id": "PD-0006",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:17:01.733486+00:00",
+    "input": {
+      "scenario_id": "PD-0006",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0006",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:17:01.733511+00:00",
+    "input": {
+      "scenario_id": "PD-0006",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0006-route_to_alternate_gateway",
+      "amount_recovered_inr": 87000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0006",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:17:01.733519+00:00",
+    "input": {
+      "scenario_id": "PD-0006",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 87000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0006",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:17:01.733522+00:00",
+    "input": {
+      "scenario_id": "PD-0006",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 87000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0006",
+      "at_risk_amount_inr": 87000,
+      "amount_recovered_inr": 87000,
+      "diagnosis": "Yes Bank EMI API timeout due to high latency",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

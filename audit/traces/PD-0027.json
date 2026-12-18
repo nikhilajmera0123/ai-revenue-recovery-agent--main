@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0027",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:19:06.866827+00:00",
+    "input": {
+      "scenario_id": "PD-0027",
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "scenario_id": "PD-0027",
+      "should_investigate": true,
+      "at_risk_amount_inr": 470000,
+      "signal_summary": "Payment success rate dropped for UPI via HDFC"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0027",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:19:07.567857+00:00",
+    "input": {
+      "scenario_id": "PD-0027",
+      "affected_segment": {
+        "bank": "HDFC",
+        "method": "UPI",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via HDFC"
+    },
+    "output": {
+      "diagnosis": "HDFC UPI gateway timeout",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR for UPI via HDFC indicates the transaction failed at the bank\u2019s UPI gateway, likely due to a timeout or service outage on HDFC\u2019s side."
+    },
+    "rationale": "The GATEWAY_ERROR for UPI via HDFC indicates the transaction failed at the bank\u2019s UPI gateway, likely due to a timeout or service outage on HDFC\u2019s side."
+  },
+  {
+    "scenario_id": "PD-0027",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:19:08.299776+00:00",
+    "input": {
+      "scenario_id": "PD-0027",
+      "diagnose_result": {
+        "diagnosis": "HDFC UPI gateway timeout",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR for UPI via HDFC indicates the transaction failed at the bank\u2019s UPI gateway, likely due to a timeout or service outage on HDFC\u2019s side."
+      },
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The incident is a timeout on the HDFC UPI gateway, so routing the transaction to an alternate UPI gateway will bypass the degraded bank and restore service."
+    },
+    "rationale": "The incident is a timeout on the HDFC UPI gateway, so routing the transaction to an alternate UPI gateway will bypass the degraded bank and restore service."
+  },
+  {
+    "scenario_id": "PD-0027",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:19:08.299792+00:00",
+    "input": {
+      "scenario_id": "PD-0027",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0027",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:19:08.299842+00:00",
+    "input": {
+      "scenario_id": "PD-0027",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0027-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0027",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:19:08.299856+00:00",
+    "input": {
+      "scenario_id": "PD-0027",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0027",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:19:08.299860+00:00",
+    "input": {
+      "scenario_id": "PD-0027",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0027",
+      "at_risk_amount_inr": 470000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "HDFC UPI gateway timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

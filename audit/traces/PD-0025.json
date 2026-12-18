@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0025",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:18:55.192160+00:00",
+    "input": {
+      "scenario_id": "PD-0025",
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "scenario_id": "PD-0025",
+      "should_investigate": true,
+      "at_risk_amount_inr": 610000,
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0025",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:18:55.909385+00:00",
+    "input": {
+      "scenario_id": "PD-0025",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "EMI",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis EMI API timeout",
+      "confidence": "high",
+      "reasoning": "The error code TIMEOUT for EMI payments via Axis indicates that the Axis EMI gateway is timing out, causing transaction failures."
+    },
+    "rationale": "The error code TIMEOUT for EMI payments via Axis indicates that the Axis EMI gateway is timing out, causing transaction failures."
+  },
+  {
+    "scenario_id": "PD-0025",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:18:56.398579+00:00",
+    "input": {
+      "scenario_id": "PD-0025",
+      "diagnose_result": {
+        "diagnosis": "Axis EMI API timeout",
+        "confidence": "high",
+        "reasoning": "The error code TIMEOUT for EMI payments via Axis indicates that the Axis EMI gateway is timing out, causing transaction failures."
+      },
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Axis EMI gateway is timing out, so routing the transaction to an alternate gateway will bypass the degraded endpoint and restore payment flow."
+    },
+    "rationale": "The Axis EMI gateway is timing out, so routing the transaction to an alternate gateway will bypass the degraded endpoint and restore payment flow."
+  },
+  {
+    "scenario_id": "PD-0025",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:18:56.398597+00:00",
+    "input": {
+      "scenario_id": "PD-0025",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0025",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:18:56.398631+00:00",
+    "input": {
+      "scenario_id": "PD-0025",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0025-route_to_alternate_gateway",
+      "amount_recovered_inr": 610000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0025",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:18:56.398642+00:00",
+    "input": {
+      "scenario_id": "PD-0025",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 610000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0025",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:18:56.398646+00:00",
+    "input": {
+      "scenario_id": "PD-0025",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 610000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0025",
+      "at_risk_amount_inr": 610000,
+      "amount_recovered_inr": 610000,
+      "diagnosis": "Axis EMI API timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0019",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:18:18.530986+00:00",
+    "input": {
+      "scenario_id": "PD-0019",
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "scenario_id": "PD-0019",
+      "should_investigate": true,
+      "at_risk_amount_inr": 470000,
+      "signal_summary": "Payment success rate dropped for Netbanking via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0019",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:18:19.352711+00:00",
+    "input": {
+      "scenario_id": "PD-0019",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "Netbanking",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis Netbanking gateway outage",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR indicates failures in communicating with Axis\u2019s payment gateway, causing a drop in Netbanking success rates."
+    },
+    "rationale": "The GATEWAY_ERROR indicates failures in communicating with Axis\u2019s payment gateway, causing a drop in Netbanking success rates."
+  },
+  {
+    "scenario_id": "PD-0019",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:18:20.069508+00:00",
+    "input": {
+      "scenario_id": "PD-0019",
+      "diagnose_result": {
+        "diagnosis": "Axis Netbanking gateway outage",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR indicates failures in communicating with Axis\u2019s payment gateway, causing a drop in Netbanking success rates."
+      },
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Axis Netbanking gateway is down, so routing payments to an alternate gateway will restore service for affected transactions."
+    },
+    "rationale": "The Axis Netbanking gateway is down, so routing payments to an alternate gateway will restore service for affected transactions."
+  },
+  {
+    "scenario_id": "PD-0019",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:18:20.069533+00:00",
+    "input": {
+      "scenario_id": "PD-0019",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0019",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:18:20.069587+00:00",
+    "input": {
+      "scenario_id": "PD-0019",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0019-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0019",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:18:20.069603+00:00",
+    "input": {
+      "scenario_id": "PD-0019",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0019",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:18:20.069608+00:00",
+    "input": {
+      "scenario_id": "PD-0019",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0019",
+      "at_risk_amount_inr": 470000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Axis Netbanking gateway outage",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

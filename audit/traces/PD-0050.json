@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0050",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:21:28.547308+00:00",
+    "input": {
+      "scenario_id": "PD-0050",
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "scenario_id": "PD-0050",
+      "should_investigate": true,
+      "at_risk_amount_inr": 42000,
+      "signal_summary": "Payment success rate dropped for Wallet via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0050",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:21:29.424900+00:00",
+    "input": {
+      "scenario_id": "PD-0050",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "Wallet",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis wallet gateway timeout",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR for Axis wallet indicates a failure at the payment gateway layer, most likely due to a timeout or connectivity issue with the Axis wallet service."
+    },
+    "rationale": "The GATEWAY_ERROR for Axis wallet indicates a failure at the payment gateway layer, most likely due to a timeout or connectivity issue with the Axis wallet service."
+  },
+  {
+    "scenario_id": "PD-0050",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:21:30.123909+00:00",
+    "input": {
+      "scenario_id": "PD-0050",
+      "diagnose_result": {
+        "diagnosis": "Axis wallet gateway timeout",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR for Axis wallet indicates a failure at the payment gateway layer, most likely due to a timeout or connectivity issue with the Axis wallet service."
+      },
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Axis wallet gateway is timing out, indicating a specific bank gateway failure; routing to an alternate gateway is the appropriate recovery step."
+    },
+    "rationale": "The Axis wallet gateway is timing out, indicating a specific bank gateway failure; routing to an alternate gateway is the appropriate recovery step."
+  },
+  {
+    "scenario_id": "PD-0050",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:21:30.123927+00:00",
+    "input": {
+      "scenario_id": "PD-0050",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0050",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:21:30.123960+00:00",
+    "input": {
+      "scenario_id": "PD-0050",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0050-route_to_alternate_gateway",
+      "amount_recovered_inr": 42000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0050",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:21:30.123973+00:00",
+    "input": {
+      "scenario_id": "PD-0050",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 42000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0050",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:21:30.123978+00:00",
+    "input": {
+      "scenario_id": "PD-0050",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 42000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0050",
+      "at_risk_amount_inr": 42000,
+      "amount_recovered_inr": 42000,
+      "diagnosis": "Axis wallet gateway timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

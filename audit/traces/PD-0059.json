@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0059",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:22:22.347660+00:00",
+    "input": {
+      "scenario_id": "PD-0059",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0059",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for Card via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0059",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:22:22.962608+00:00",
+    "input": {
+      "scenario_id": "PD-0059",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "Card",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for Card via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis card processing timeout",
+      "confidence": "high",
+      "reasoning": "TIMEOUT errors for Axis card payments point to a latency or unresponsive issue in Axis\u2019s card processing endpoint, causing transaction failures."
+    },
+    "rationale": "TIMEOUT errors for Axis card payments point to a latency or unresponsive issue in Axis\u2019s card processing endpoint, causing transaction failures."
+  },
+  {
+    "scenario_id": "PD-0059",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:22:23.478131+00:00",
+    "input": {
+      "scenario_id": "PD-0059",
+      "diagnose_result": {
+        "diagnosis": "Axis card processing timeout",
+        "confidence": "high",
+        "reasoning": "TIMEOUT errors for Axis card payments point to a latency or unresponsive issue in Axis\u2019s card processing endpoint, causing transaction failures."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The timeout originates from Axis\u2019s card processing endpoint; routing the transaction to an alternate gateway bypasses the unresponsive bank and restores service."
+    },
+    "rationale": "The timeout originates from Axis\u2019s card processing endpoint; routing the transaction to an alternate gateway bypasses the unresponsive bank and restores service."
+  },
+  {
+    "scenario_id": "PD-0059",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:22:23.478155+00:00",
+    "input": {
+      "scenario_id": "PD-0059",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0059",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:22:23.478186+00:00",
+    "input": {
+      "scenario_id": "PD-0059",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0059-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0059",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:22:23.478194+00:00",
+    "input": {
+      "scenario_id": "PD-0059",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0059",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:22:23.478197+00:00",
+    "input": {
+      "scenario_id": "PD-0059",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0059",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Axis card processing timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0011",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:17:30.810078+00:00",
+    "input": {
+      "scenario_id": "PD-0011",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0011",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for UPI via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0011",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:17:31.515581+00:00",
+    "input": {
+      "scenario_id": "PD-0011",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "UPI",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via IDFC First"
+    },
+    "output": {
+      "diagnosis": "IDFC First UPI API timeout",
+      "confidence": "high",
+      "reasoning": "The error code TIMEOUT for UPI transactions via IDFC First indicates that the IDFC First UPI endpoint is timing out, causing a drop in payment success rate."
+    },
+    "rationale": "The error code TIMEOUT for UPI transactions via IDFC First indicates that the IDFC First UPI endpoint is timing out, causing a drop in payment success rate."
+  },
+  {
+    "scenario_id": "PD-0011",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:17:32.147391+00:00",
+    "input": {
+      "scenario_id": "PD-0011",
+      "diagnose_result": {
+        "diagnosis": "IDFC First UPI API timeout",
+        "confidence": "high",
+        "reasoning": "The error code TIMEOUT for UPI transactions via IDFC First indicates that the IDFC First UPI endpoint is timing out, causing a drop in payment success rate."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The IDFC First UPI endpoint is timing out, indicating a gateway-specific degradation; routing to an alternate UPI gateway will mitigate the timeout and restore transaction success."
+    },
+    "rationale": "The IDFC First UPI endpoint is timing out, indicating a gateway-specific degradation; routing to an alternate UPI gateway will mitigate the timeout and restore transaction success."
+  },
+  {
+    "scenario_id": "PD-0011",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:17:32.147404+00:00",
+    "input": {
+      "scenario_id": "PD-0011",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0011",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:17:32.147437+00:00",
+    "input": {
+      "scenario_id": "PD-0011",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0011-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0011",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:17:32.147446+00:00",
+    "input": {
+      "scenario_id": "PD-0011",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0011",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:17:32.147449+00:00",
+    "input": {
+      "scenario_id": "PD-0011",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0011",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "IDFC First UPI API timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

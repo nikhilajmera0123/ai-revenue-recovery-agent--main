@@ -1,0 +1,136 @@
+[
+  {
+    "scenario_id": "PD-0084",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:24:52.135251+00:00",
+    "input": {
+      "scenario_id": "PD-0084",
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "scenario_id": "PD-0084",
+      "should_investigate": true,
+      "at_risk_amount_inr": 87000,
+      "signal_summary": "Payment success rate dropped for Netbanking via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0084",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:24:52.773937+00:00",
+    "input": {
+      "scenario_id": "PD-0084",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "Netbanking",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via IDFC First"
+    },
+    "output": {
+      "diagnosis": "Malformed request to IDFC First netbanking API",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side error; the most common cause is that Razorpay\u2019s netbanking payload no longer matches IDFC First\u2019s expected schema, likely due to a recent API change or missing/incorrect parameters."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates a client\u2011side error; the most common cause is that Razorpay\u2019s netbanking payload no longer matches IDFC First\u2019s expected schema, likely due to a recent API change or missing/incorrect parameters."
+  },
+  {
+    "scenario_id": "PD-0084",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:24:53.130393+00:00",
+    "input": {
+      "scenario_id": "PD-0084",
+      "diagnose_result": {
+        "diagnosis": "Malformed request to IDFC First netbanking API",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side error; the most common cause is that Razorpay\u2019s netbanking payload no longer matches IDFC First\u2019s expected schema, likely due to a recent API change or missing/incorrect parameters."
+      },
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The BAD_REQUEST_ERROR indicates a malformed client request to IDFC First\u2019s netbanking API, requiring merchant-side payload corrections rather than automated routing or retry."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates a malformed client request to IDFC First\u2019s netbanking API, requiring merchant-side payload corrections rather than automated routing or retry."
+  },
+  {
+    "scenario_id": "PD-0084",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:24:53.130418+00:00",
+    "input": {
+      "scenario_id": "PD-0084",
+      "is_fraud_flagged": true,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": true,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "fraud_flagged"
+    },
+    "rationale": "Gate decision: fraud_flagged; final_action=notify_merchant_only; should_escalate=True."
+  },
+  {
+    "scenario_id": "PD-0084",
+    "stage": "escalate",
+    "timestamp": "2026-08-29T03:24:53.130447+00:00",
+    "input": {
+      "scenario_id": "PD-0084",
+      "final_action": "notify_merchant_only",
+      "should_escalate": true
+    },
+    "output": {
+      "status": "escalated",
+      "notification_sent": true,
+      "notification_stub": "Merchant notified: manual review required for PD-0084 (reason: fraud_flagged)",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to escalate based on gate decision (fraud_flagged)."
+  },
+  {
+    "scenario_id": "PD-0084",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:24:53.130464+00:00",
+    "input": {
+      "scenario_id": "PD-0084",
+      "stage_status": "escalated"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": true,
+      "amount_recovered_inr": 0,
+      "final_status": "escalated"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0084",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:24:53.130468+00:00",
+    "input": {
+      "scenario_id": "PD-0084",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": true,
+        "amount_recovered_inr": 0,
+        "final_status": "escalated"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0084",
+      "at_risk_amount_inr": 87000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Malformed request to IDFC First netbanking API",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": true,
+      "gate_reason": "fraud_flagged",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": true
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

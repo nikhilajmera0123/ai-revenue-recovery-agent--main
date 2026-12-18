@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0071",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:23:33.316160+00:00",
+    "input": {
+      "scenario_id": "PD-0071",
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "scenario_id": "PD-0071",
+      "should_investigate": true,
+      "at_risk_amount_inr": 610000,
+      "signal_summary": "Payment success rate dropped for Netbanking via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0071",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:23:34.027704+00:00",
+    "input": {
+      "scenario_id": "PD-0071",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "Netbanking",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via ICICI"
+    },
+    "output": {
+      "diagnosis": "ICICI Netbanking API timeout",
+      "confidence": "high",
+      "reasoning": "The TIMEOUT error for ICICI Netbanking indicates the gateway is not responding within the expected window, causing transaction failures."
+    },
+    "rationale": "The TIMEOUT error for ICICI Netbanking indicates the gateway is not responding within the expected window, causing transaction failures."
+  },
+  {
+    "scenario_id": "PD-0071",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:23:34.781369+00:00",
+    "input": {
+      "scenario_id": "PD-0071",
+      "diagnose_result": {
+        "diagnosis": "ICICI Netbanking API timeout",
+        "confidence": "high",
+        "reasoning": "The TIMEOUT error for ICICI Netbanking indicates the gateway is not responding within the expected window, causing transaction failures."
+      },
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "ICICI Netbanking API is timing out, indicating a gateway degradation; routing to an alternate gateway will bypass the timeout and restore transaction flow."
+    },
+    "rationale": "ICICI Netbanking API is timing out, indicating a gateway degradation; routing to an alternate gateway will bypass the timeout and restore transaction flow."
+  },
+  {
+    "scenario_id": "PD-0071",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:23:34.781385+00:00",
+    "input": {
+      "scenario_id": "PD-0071",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0071",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:23:34.781410+00:00",
+    "input": {
+      "scenario_id": "PD-0071",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0071-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0071",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:23:34.781419+00:00",
+    "input": {
+      "scenario_id": "PD-0071",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0071",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:23:34.781422+00:00",
+    "input": {
+      "scenario_id": "PD-0071",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0071",
+      "at_risk_amount_inr": 610000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "ICICI Netbanking API timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

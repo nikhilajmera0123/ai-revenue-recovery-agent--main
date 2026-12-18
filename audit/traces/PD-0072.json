@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0072",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:23:39.286936+00:00",
+    "input": {
+      "scenario_id": "PD-0072",
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "scenario_id": "PD-0072",
+      "should_investigate": true,
+      "at_risk_amount_inr": 42000,
+      "signal_summary": "Payment success rate dropped for UPI via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0072",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:23:40.171710+00:00",
+    "input": {
+      "scenario_id": "PD-0072",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "UPI",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via IDFC First"
+    },
+    "output": {
+      "diagnosis": "IDFC First UPI integration sending malformed requests",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; a recent change or mis\u2011configuration in IDFC First\u2019s UPI API is likely causing the payloads to be rejected, leading to the drop in success rate."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; a recent change or mis\u2011configuration in IDFC First\u2019s UPI API is likely causing the payloads to be rejected, leading to the drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0072",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:23:41.708237+00:00",
+    "input": {
+      "scenario_id": "PD-0072",
+      "diagnose_result": {
+        "diagnosis": "IDFC First UPI integration sending malformed requests",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; a recent change or mis\u2011configuration in IDFC First\u2019s UPI API is likely causing the payloads to be rejected, leading to the drop in success rate."
+      },
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The BAD_REQUEST_ERROR indicates malformed client requests from the IDFC First UPI integration, requiring merchant configuration fixes rather than automated routing or retry."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates malformed client requests from the IDFC First UPI integration, requiring merchant configuration fixes rather than automated routing or retry."
+  },
+  {
+    "scenario_id": "PD-0072",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:23:41.708262+00:00",
+    "input": {
+      "scenario_id": "PD-0072",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0072",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:23:41.708314+00:00",
+    "input": {
+      "scenario_id": "PD-0072",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0072-notify_merchant_only",
+      "amount_recovered_inr": 42000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0072",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:23:41.708335+00:00",
+    "input": {
+      "scenario_id": "PD-0072",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 42000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0072",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:23:41.708342+00:00",
+    "input": {
+      "scenario_id": "PD-0072",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 42000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0072",
+      "at_risk_amount_inr": 42000,
+      "amount_recovered_inr": 42000,
+      "diagnosis": "IDFC First UPI integration sending malformed requests",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0054",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:21:52.855753+00:00",
+    "input": {
+      "scenario_id": "PD-0054",
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "scenario_id": "PD-0054",
+      "should_investigate": true,
+      "at_risk_amount_inr": 15000,
+      "signal_summary": "Payment success rate dropped for EMI via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0054",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:21:53.678617+00:00",
+    "input": {
+      "scenario_id": "PD-0054",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "EMI",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via ICICI"
+    },
+    "output": {
+      "diagnosis": "ICICI EMI API timeout",
+      "confidence": "high",
+      "reasoning": "The TIMEOUT error on EMI payments via ICICI indicates that the ICICI EMI endpoint is not responding within the expected window, causing transaction failures."
+    },
+    "rationale": "The TIMEOUT error on EMI payments via ICICI indicates that the ICICI EMI endpoint is not responding within the expected window, causing transaction failures."
+  },
+  {
+    "scenario_id": "PD-0054",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:21:54.495132+00:00",
+    "input": {
+      "scenario_id": "PD-0054",
+      "diagnose_result": {
+        "diagnosis": "ICICI EMI API timeout",
+        "confidence": "high",
+        "reasoning": "The TIMEOUT error on EMI payments via ICICI indicates that the ICICI EMI endpoint is not responding within the expected window, causing transaction failures."
+      },
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The ICICI EMI endpoint is timing out, indicating a gateway degradation; routing the transaction to an alternate gateway will bypass the timeout and restore service."
+    },
+    "rationale": "The ICICI EMI endpoint is timing out, indicating a gateway degradation; routing the transaction to an alternate gateway will bypass the timeout and restore service."
+  },
+  {
+    "scenario_id": "PD-0054",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:21:54.495164+00:00",
+    "input": {
+      "scenario_id": "PD-0054",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0054",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:21:54.495196+00:00",
+    "input": {
+      "scenario_id": "PD-0054",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0054-route_to_alternate_gateway",
+      "amount_recovered_inr": 15000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0054",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:21:54.495208+00:00",
+    "input": {
+      "scenario_id": "PD-0054",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 15000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0054",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:21:54.495212+00:00",
+    "input": {
+      "scenario_id": "PD-0054",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 15000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0054",
+      "at_risk_amount_inr": 15000,
+      "amount_recovered_inr": 15000,
+      "diagnosis": "ICICI EMI API timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

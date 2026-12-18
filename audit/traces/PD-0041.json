@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0041",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:20:33.857873+00:00",
+    "input": {
+      "scenario_id": "PD-0041",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0041",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for EMI via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0041",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:20:34.728241+00:00",
+    "input": {
+      "scenario_id": "PD-0041",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "EMI",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via IDFC First"
+    },
+    "output": {
+      "diagnosis": "Timeout in IDFC First EMI processing",
+      "confidence": "high",
+      "reasoning": "The error code TIMEOUT indicates that requests to IDFC First\u2019s EMI endpoint are timing out, causing a drop in payment success rate."
+    },
+    "rationale": "The error code TIMEOUT indicates that requests to IDFC First\u2019s EMI endpoint are timing out, causing a drop in payment success rate."
+  },
+  {
+    "scenario_id": "PD-0041",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:20:35.442176+00:00",
+    "input": {
+      "scenario_id": "PD-0041",
+      "diagnose_result": {
+        "diagnosis": "Timeout in IDFC First EMI processing",
+        "confidence": "high",
+        "reasoning": "The error code TIMEOUT indicates that requests to IDFC First\u2019s EMI endpoint are timing out, causing a drop in payment success rate."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The timeout is specific to IDFC First\u2019s EMI endpoint; routing payments to an alternate gateway for this bank will mitigate the degradation."
+    },
+    "rationale": "The timeout is specific to IDFC First\u2019s EMI endpoint; routing payments to an alternate gateway for this bank will mitigate the degradation."
+  },
+  {
+    "scenario_id": "PD-0041",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:20:35.442194+00:00",
+    "input": {
+      "scenario_id": "PD-0041",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0041",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:20:35.442240+00:00",
+    "input": {
+      "scenario_id": "PD-0041",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0041-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0041",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:20:35.442253+00:00",
+    "input": {
+      "scenario_id": "PD-0041",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0041",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:20:35.442257+00:00",
+    "input": {
+      "scenario_id": "PD-0041",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0041",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Timeout in IDFC First EMI processing",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

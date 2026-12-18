@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0069",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:23:21.307102+00:00",
+    "input": {
+      "scenario_id": "PD-0069",
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "scenario_id": "PD-0069",
+      "should_investigate": true,
+      "at_risk_amount_inr": 235000,
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0069",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:23:22.091822+00:00",
+    "input": {
+      "scenario_id": "PD-0069",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "EMI",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis EMI gateway server error",
+      "confidence": "high",
+      "reasoning": "The error code SERVER_ERROR indicates a server-side failure in Axis\u2019s EMI processing endpoint, causing the drop in success rate."
+    },
+    "rationale": "The error code SERVER_ERROR indicates a server-side failure in Axis\u2019s EMI processing endpoint, causing the drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0069",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:23:22.866357+00:00",
+    "input": {
+      "scenario_id": "PD-0069",
+      "diagnose_result": {
+        "diagnosis": "Axis EMI gateway server error",
+        "confidence": "high",
+        "reasoning": "The error code SERVER_ERROR indicates a server-side failure in Axis\u2019s EMI processing endpoint, causing the drop in success rate."
+      },
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Axis EMI gateway is experiencing a server-side failure (SERVER_ERROR), so routing the affected transactions to an alternate gateway will mitigate the degradation and protect merchant exposure."
+    },
+    "rationale": "The Axis EMI gateway is experiencing a server-side failure (SERVER_ERROR), so routing the affected transactions to an alternate gateway will mitigate the degradation and protect merchant exposure."
+  },
+  {
+    "scenario_id": "PD-0069",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:23:22.866380+00:00",
+    "input": {
+      "scenario_id": "PD-0069",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0069",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:23:22.866410+00:00",
+    "input": {
+      "scenario_id": "PD-0069",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0069-route_to_alternate_gateway",
+      "amount_recovered_inr": 235000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0069",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:23:22.866421+00:00",
+    "input": {
+      "scenario_id": "PD-0069",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 235000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0069",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:23:22.866425+00:00",
+    "input": {
+      "scenario_id": "PD-0069",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 235000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0069",
+      "at_risk_amount_inr": 235000,
+      "amount_recovered_inr": 235000,
+      "diagnosis": "Axis EMI gateway server error",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0093",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:25:44.924455+00:00",
+    "input": {
+      "scenario_id": "PD-0093",
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "scenario_id": "PD-0093",
+      "should_investigate": true,
+      "at_risk_amount_inr": 235000,
+      "signal_summary": "Payment success rate dropped for Card via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0093",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:25:45.613402+00:00",
+    "input": {
+      "scenario_id": "PD-0093",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "Card",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Card via ICICI"
+    },
+    "output": {
+      "diagnosis": "ICICI gateway outage",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR for ICICI card payments indicates a failure at the ICICI payment gateway, pointing to an outage or connectivity issue with their gateway service."
+    },
+    "rationale": "The GATEWAY_ERROR for ICICI card payments indicates a failure at the ICICI payment gateway, pointing to an outage or connectivity issue with their gateway service."
+  },
+  {
+    "scenario_id": "PD-0093",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:25:46.328871+00:00",
+    "input": {
+      "scenario_id": "PD-0093",
+      "diagnose_result": {
+        "diagnosis": "ICICI gateway outage",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR for ICICI card payments indicates a failure at the ICICI payment gateway, pointing to an outage or connectivity issue with their gateway service."
+      },
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The ICICI gateway is experiencing an outage, so routing payments through an alternate gateway will mitigate the impact and restore service for affected card transactions."
+    },
+    "rationale": "The ICICI gateway is experiencing an outage, so routing payments through an alternate gateway will mitigate the impact and restore service for affected card transactions."
+  },
+  {
+    "scenario_id": "PD-0093",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:25:46.328896+00:00",
+    "input": {
+      "scenario_id": "PD-0093",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0093",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:25:46.328937+00:00",
+    "input": {
+      "scenario_id": "PD-0093",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0093-route_to_alternate_gateway",
+      "amount_recovered_inr": 235000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0093",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:25:46.328960+00:00",
+    "input": {
+      "scenario_id": "PD-0093",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 235000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0093",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:25:46.328965+00:00",
+    "input": {
+      "scenario_id": "PD-0093",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 235000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0093",
+      "at_risk_amount_inr": 235000,
+      "amount_recovered_inr": 235000,
+      "diagnosis": "ICICI gateway outage",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

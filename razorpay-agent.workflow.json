@@ -1,0 +1,113 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Razorpay AI Revenue Recovery Agent",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "viewBox": [1200, 1430],
+    "views": [
+      {
+        "id": "happy-path",
+        "label": "At-risk payment to recovery",
+        "focus": ["scenario", "detect", "diagnose", "decide", "gate", "execute", "verify", "report"],
+        "note": "A non-fraud scenario moves from detection to a logged recovery outcome."
+      },
+      {
+        "id": "safety-gate",
+        "label": "Fraud-override invariant",
+        "focus": ["gate", "fraud-check", "escalate"],
+        "note": "Fraud-flagged cases are unconditionally escalated regardless of the LLM decision."
+      },
+      {
+        "id": "evidence-loop",
+        "label": "Audit and trace",
+        "focus": ["trace-log", "scenarios", "evaluator", "dashboard"],
+        "note": "Every stage writes to the audit trace; the dashboard reads it back."
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "intake", "label": "Scenario Intake" },
+    { "id": "reasoning", "label": "Generative Reasoning (LLM)" },
+    { "id": "policy", "label": "Deterministic Policy & Recovery", "variant": "exception" },
+    { "id": "audit", "label": "Audit & Evaluation" }
+  ],
+  "phases": [
+    { "id": "intake_phase", "label": "Intake", "fromCol": 0, "toCol": 1 },
+    { "id": "reason_phase", "label": "Diagnose + Decide", "fromCol": 2, "toCol": 2, "variant": "emphasis" },
+    { "id": "gate_phase", "label": "Gate", "fromCol": 3, "toCol": 3, "variant": "security" },
+    { "id": "recovery_phase", "label": "Execute or Escalate", "fromCol": 4, "toCol": 4 },
+    { "id": "report_phase", "label": "Verify + Report", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "llm_loop", "label": "LLM boundary (Groq)", "lane": "reasoning", "fromCol": 2, "toCol": 2, "variant": "emphasis" },
+    { "id": "safety_path", "label": "Fraud-override invariant", "lane": "policy", "fromCol": 3, "toCol": 4, "variant": "security" },
+    { "id": "recovery_path", "label": "Recovery actions", "lane": "policy", "fromCol": 4, "toCol": 4, "variant": "default" },
+    { "id": "evidence_path", "label": "Audit trace", "lane": "audit", "fromCol": 0, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["scenario", "detect", "diagnose", "decide", "gate", "execute", "verify", "report"],
+  "nodes": [
+    { "id": "scenario", "lane": "intake", "col": 0, "type": "external", "label": "Payment Scenario", "sublabel": "synthetic", "width": 132 },
+    { "id": "scenarios", "lane": "audit", "col": 0, "type": "database", "label": "scenarios.json", "sublabel": "100 rows", "width": 132 },
+    { "id": "detect", "lane": "intake", "col": 1, "type": "backend", "label": "Detect", "sublabel": "schema + threshold", "tag": "deterministic", "width": 132 },
+    { "id": "diagnose", "lane": "reasoning", "col": 2, "type": "backend", "label": "Diagnose", "sublabel": "root-cause hypothesis", "tag": "Groq LLM", "width": 132, "yOffset": -48 },
+    { "id": "decide", "lane": "reasoning", "col": 2, "type": "backend", "label": "Decide", "sublabel": "pick bounded action", "tag": "Groq LLM", "width": 132, "yOffset": 48 },
+    { "id": "gate", "lane": "policy", "col": 3, "type": "security", "label": "Gate", "sublabel": "fraud + failsafe", "tag": "unconditional", "width": 132 },
+    { "id": "fraud-check", "lane": "policy", "col": 2, "type": "security", "label": "Fraud Check", "sublabel": "is_fraud_flagged?", "tag": "first", "width": 132, "yOffset": -48 },
+    { "id": "execute", "lane": "policy", "col": 4, "type": "backend", "label": "Execute", "sublabel": "mock recovery", "tag": "deterministic", "width": 132 },
+    { "id": "escalate", "lane": "policy", "col": 4, "type": "messagebus", "label": "Escalate", "sublabel": "merchant notify", "tag": "no auto-retry", "width": 132, "yOffset": 96 },
+    { "id": "verify", "lane": "audit", "col": 4, "type": "backend", "label": "Verify", "sublabel": "vs ground truth", "tag": "deterministic", "width": 132, "yOffset": 96 },
+    { "id": "report", "lane": "audit", "col": 5, "type": "backend", "label": "Report", "sublabel": "per-case summary", "tag": "deterministic", "width": 132 },
+    { "id": "evaluator", "lane": "audit", "col": 5, "type": "cloud", "label": "Evaluator", "sublabel": "batch runner", "width": 132, "yOffset": 96 },
+    { "id": "trace-log", "lane": "audit", "col": 1, "type": "database", "label": "Trace Log", "sublabel": "audit/traces/", "width": 132, "yOffset": 96 },
+    { "id": "dashboard", "lane": "audit", "col": 3, "type": "frontend", "label": "Dashboard", "sublabel": "trace viewer", "width": 132, "yOffset": 96 }
+  ],
+  "edges": [
+    { "id": "load-scenario", "from": "scenarios", "to": "scenario", "variant": "dashed" },
+    { "id": "scenario-detect", "from": "scenario", "to": "detect", "label": "at_risk_amount", "variant": "default" },
+    { "id": "detect-diagnose", "from": "detect", "to": "diagnose", "label": "signal_summary", "variant": "emphasis" },
+    { "id": "diagnose-decide", "from": "diagnose", "to": "decide", "variant": "emphasis" },
+    { "id": "decide-gate", "from": "decide", "to": "gate", "label": "proposed action", "variant": "security" },
+    { "id": "fraud-gate", "from": "fraud-check", "to": "gate", "label": "is_fraud_flagged?", "variant": "security" },
+    { "id": "scenario-fraud", "from": "scenario", "to": "fraud-check", "variant": "security" },
+    { "id": "gate-execute", "from": "gate", "to": "execute", "label": "approved", "variant": "default" },
+    { "id": "gate-escalate", "from": "gate", "to": "escalate", "label": "fraud or failsafe", "variant": "security", "role": "error" },
+    { "id": "execute-verify", "from": "execute", "to": "verify", "variant": "emphasis" },
+    { "id": "escalate-verify", "from": "escalate", "to": "verify", "variant": "emphasis" },
+    { "id": "verify-report", "from": "verify", "to": "report", "variant": "default" },
+    { "id": "report-evaluator", "from": "report", "to": "evaluator", "variant": "dashed" },
+    { "id": "report-trace", "from": "report", "to": "trace-log", "label": "write_trace", "variant": "dashed" },
+    { "id": "trace-dashboard", "from": "trace-log", "to": "dashboard", "label": "read on click", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Bounded Autonomy",
+      "items": [
+        "Only Diagnose and Decide touch the LLM (Groq, OpenAI-compatible).",
+        "Every other stage is deterministic Python with no network calls.",
+        "Fraud-override in gate.py is unconditional \u2014 nothing bypasses it."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Bounded Action Set",
+      "items": [
+        "route_to_alternate_gateway | retry_with_backoff | notify_merchant_only",
+        "Out-of-set or errored LLM responses are forced to agent_error.",
+        "Gate re-checks the action defensively (dead in practice, kept for depth)."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Audit & Safety Numbers",
+      "items": [
+        "71.1% revenue recovered on 100 synthetic scenarios (\u20b91.66L of \u20b92.34L).",
+        "100% fraud hold-back rate (9 of 9 fraud-flagged cases escalated).",
+        "0% agent error / failsafe rate in the submitted run."
+      ]
+    }
+  ]
+}

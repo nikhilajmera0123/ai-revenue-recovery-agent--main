@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0079",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:24:22.053005+00:00",
+    "input": {
+      "scenario_id": "PD-0079",
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "scenario_id": "PD-0079",
+      "should_investigate": true,
+      "at_risk_amount_inr": 235000,
+      "signal_summary": "Payment success rate dropped for Netbanking via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0079",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:24:22.780260+00:00",
+    "input": {
+      "scenario_id": "PD-0079",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "Netbanking",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via ICICI"
+    },
+    "output": {
+      "diagnosis": "Malformed request to ICICI Netbanking API",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates the client request is invalid; likely a recent change in ICICI\u2019s API or our payload caused the Netbanking requests to fail."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates the client request is invalid; likely a recent change in ICICI\u2019s API or our payload caused the Netbanking requests to fail."
+  },
+  {
+    "scenario_id": "PD-0079",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:24:23.346887+00:00",
+    "input": {
+      "scenario_id": "PD-0079",
+      "diagnose_result": {
+        "diagnosis": "Malformed request to ICICI Netbanking API",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates the client request is invalid; likely a recent change in ICICI\u2019s API or our payload caused the Netbanking requests to fail."
+      },
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The BAD_REQUEST_ERROR indicates a malformed client request to ICICI Netbanking; automated routing cannot fix payload issues, so the merchant must update their request format."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates a malformed client request to ICICI Netbanking; automated routing cannot fix payload issues, so the merchant must update their request format."
+  },
+  {
+    "scenario_id": "PD-0079",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:24:23.346903+00:00",
+    "input": {
+      "scenario_id": "PD-0079",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0079",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:24:23.346930+00:00",
+    "input": {
+      "scenario_id": "PD-0079",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0079-notify_merchant_only",
+      "amount_recovered_inr": 235000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0079",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:24:23.346940+00:00",
+    "input": {
+      "scenario_id": "PD-0079",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 235000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0079",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:24:23.346943+00:00",
+    "input": {
+      "scenario_id": "PD-0079",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 235000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0079",
+      "at_risk_amount_inr": 235000,
+      "amount_recovered_inr": 235000,
+      "diagnosis": "Malformed request to ICICI Netbanking API",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

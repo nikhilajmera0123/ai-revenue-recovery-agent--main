@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0030",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:19:24.877444+00:00",
+    "input": {
+      "scenario_id": "PD-0030",
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "scenario_id": "PD-0030",
+      "should_investigate": true,
+      "at_risk_amount_inr": 235000,
+      "signal_summary": "Payment success rate dropped for UPI via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0030",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:19:25.707621+00:00",
+    "input": {
+      "scenario_id": "PD-0030",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "UPI",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via IDFC First"
+    },
+    "output": {
+      "diagnosis": "Missing or invalid UPI request parameters causing BAD_REQUEST_ERROR",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side request issue; a recent change in IDFC First\u2019s UPI API (e.g., new mandatory fields or format) likely caused many requests to be rejected."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates a client\u2011side request issue; a recent change in IDFC First\u2019s UPI API (e.g., new mandatory fields or format) likely caused many requests to be rejected."
+  },
+  {
+    "scenario_id": "PD-0030",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:19:26.468587+00:00",
+    "input": {
+      "scenario_id": "PD-0030",
+      "diagnose_result": {
+        "diagnosis": "Missing or invalid UPI request parameters causing BAD_REQUEST_ERROR",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side request issue; a recent change in IDFC First\u2019s UPI API (e.g., new mandatory fields or format) likely caused many requests to be rejected."
+      },
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The BAD_REQUEST_ERROR indicates a client\u2011side request issue (missing/invalid UPI parameters), so the merchant must update their integration rather than routing or retrying."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates a client\u2011side request issue (missing/invalid UPI parameters), so the merchant must update their integration rather than routing or retrying."
+  },
+  {
+    "scenario_id": "PD-0030",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:19:26.468606+00:00",
+    "input": {
+      "scenario_id": "PD-0030",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0030",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:19:26.468640+00:00",
+    "input": {
+      "scenario_id": "PD-0030",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0030-notify_merchant_only",
+      "amount_recovered_inr": 235000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0030",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:19:26.468650+00:00",
+    "input": {
+      "scenario_id": "PD-0030",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 235000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0030",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:19:26.468653+00:00",
+    "input": {
+      "scenario_id": "PD-0030",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 235000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0030",
+      "at_risk_amount_inr": 235000,
+      "amount_recovered_inr": 235000,
+      "diagnosis": "Missing or invalid UPI request parameters causing BAD_REQUEST_ERROR",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

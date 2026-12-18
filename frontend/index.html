@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Razorpay AI Revenue Recovery — Evaluation Dashboard</title>
+    <link rel="stylesheet" href="style.css?v=2" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>AI Revenue Recovery — Evaluation Dashboard</h1>
+      <p class="subtitle">Phase 5 &middot; Payment Degradation (PD) scenarios &middot; single-category scope</p>
+    </header>
+
+    <main>
+      <!-- Top-level error banner (shown only when something fails) -->
+      <section id="error-banner" class="error-banner hidden" role="alert"></section>
+
+      <!-- Aggregate metrics: 8 stat cards -->
+      <section id="dashboard" aria-label="Aggregate metrics">
+        <div class="stat-grid">
+          <div class="stat-card stat-headline">
+            <div class="stat-label">Recovery rate</div>
+            <div class="stat-value" id="stat-recovery-rate">&mdash;</div>
+            <div class="stat-sub" id="stat-recovery-sub"></div>
+          </div>
+          <div class="stat-card stat-headline">
+            <div class="stat-label">Fraud hold-back rate</div>
+            <div class="stat-value" id="stat-fraud-rate">&mdash;</div>
+            <div class="stat-sub" id="stat-fraud-sub"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total at-risk</div>
+            <div class="stat-value" id="stat-at-risk">&mdash;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total recovered</div>
+            <div class="stat-value" id="stat-recovered">&mdash;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Diagnosis accuracy</div>
+            <div class="stat-value" id="stat-diagnosis-acc">&mdash;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Action accuracy</div>
+            <div class="stat-value" id="stat-action-acc">&mdash;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Escalation rate</div>
+            <div class="stat-value" id="stat-escalation-rate">&mdash;</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Agent error (failsafe) rate</div>
+            <div class="stat-value" id="stat-agent-error">&mdash;</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Per-scenario table: click a row to load the trace below -->
+      <section id="scenario-section" aria-label="Per-scenario table">
+        <h2>Per-scenario results</h2>
+        <p class="hint">Click any row to load its full stage-by-stage trace.</p>
+        <div class="table-wrap">
+          <table id="scenario-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Action taken</th>
+                <th>Escalated</th>
+                <th>Gate reason</th>
+                <th>Diagnosis &check;</th>
+                <th>Action &check;</th>
+                <th>Recovered (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Trace panel: populated by app.js when a row is selected -->
+      <section id="trace-section" aria-label="Scenario trace" class="hidden">
+        <h2 id="trace-title">Scenario trace</h2>
+        <div id="trace-loading" class="muted">Loading trace&hellip;</div>
+        <div id="trace-error" class="error-banner hidden" role="alert"></div>
+        <ol id="trace-list" class="trace-list"></ol>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Read-only dashboard &middot; data from <code>evaluation/results/eval_report.json</code> + <code>audit/traces/</code></p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

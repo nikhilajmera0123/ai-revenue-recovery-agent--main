@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0023",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:18:43.208238+00:00",
+    "input": {
+      "scenario_id": "PD-0023",
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "scenario_id": "PD-0023",
+      "should_investigate": true,
+      "at_risk_amount_inr": 610000,
+      "signal_summary": "Payment success rate dropped for Wallet via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0023",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:18:43.928312+00:00",
+    "input": {
+      "scenario_id": "PD-0023",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "Wallet",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis wallet API timeout",
+      "confidence": "high",
+      "reasoning": "The error code TIMEOUT indicates that requests to the Axis wallet service are timing out, causing the drop in payment success rate for that segment."
+    },
+    "rationale": "The error code TIMEOUT indicates that requests to the Axis wallet service are timing out, causing the drop in payment success rate for that segment."
+  },
+  {
+    "scenario_id": "PD-0023",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:18:44.748050+00:00",
+    "input": {
+      "scenario_id": "PD-0023",
+      "diagnose_result": {
+        "diagnosis": "Axis wallet API timeout",
+        "confidence": "high",
+        "reasoning": "The error code TIMEOUT indicates that requests to the Axis wallet service are timing out, causing the drop in payment success rate for that segment."
+      },
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Axis wallet API is timing out, indicating a specific gateway degradation; routing to an alternate gateway will mitigate the timeout and restore payment success."
+    },
+    "rationale": "The Axis wallet API is timing out, indicating a specific gateway degradation; routing to an alternate gateway will mitigate the timeout and restore payment success."
+  },
+  {
+    "scenario_id": "PD-0023",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:18:44.748071+00:00",
+    "input": {
+      "scenario_id": "PD-0023",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0023",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:18:44.748107+00:00",
+    "input": {
+      "scenario_id": "PD-0023",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0023-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0023",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:18:44.748118+00:00",
+    "input": {
+      "scenario_id": "PD-0023",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0023",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:18:44.748123+00:00",
+    "input": {
+      "scenario_id": "PD-0023",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0023",
+      "at_risk_amount_inr": 610000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Axis wallet API timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

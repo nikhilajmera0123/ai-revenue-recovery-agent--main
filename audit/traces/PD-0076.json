@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0076",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:24:04.317495+00:00",
+    "input": {
+      "scenario_id": "PD-0076",
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "scenario_id": "PD-0076",
+      "should_investigate": true,
+      "at_risk_amount_inr": 470000,
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0076",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:24:05.036361+00:00",
+    "input": {
+      "scenario_id": "PD-0076",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "EMI",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis EMI API server outage",
+      "confidence": "high",
+      "reasoning": "SERVER_ERROR indicates a failure in Axis's EMI processing endpoint, causing transaction failures for all Axis EMI payments."
+    },
+    "rationale": "SERVER_ERROR indicates a failure in Axis's EMI processing endpoint, causing transaction failures for all Axis EMI payments."
+  },
+  {
+    "scenario_id": "PD-0076",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:24:05.745679+00:00",
+    "input": {
+      "scenario_id": "PD-0076",
+      "diagnose_result": {
+        "diagnosis": "Axis EMI API server outage",
+        "confidence": "high",
+        "reasoning": "SERVER_ERROR indicates a failure in Axis's EMI processing endpoint, causing transaction failures for all Axis EMI payments."
+      },
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Axis EMI API is down, so routing affected transactions to an alternate gateway will mitigate the outage and recover the INR 470,000 exposure."
+    },
+    "rationale": "The Axis EMI API is down, so routing affected transactions to an alternate gateway will mitigate the outage and recover the INR 470,000 exposure."
+  },
+  {
+    "scenario_id": "PD-0076",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:24:05.745696+00:00",
+    "input": {
+      "scenario_id": "PD-0076",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0076",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:24:05.745722+00:00",
+    "input": {
+      "scenario_id": "PD-0076",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0076-route_to_alternate_gateway",
+      "amount_recovered_inr": 470000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0076",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:24:05.745733+00:00",
+    "input": {
+      "scenario_id": "PD-0076",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 470000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0076",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:24:05.745736+00:00",
+    "input": {
+      "scenario_id": "PD-0076",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 470000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0076",
+      "at_risk_amount_inr": 470000,
+      "amount_recovered_inr": 470000,
+      "diagnosis": "Axis EMI API server outage",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

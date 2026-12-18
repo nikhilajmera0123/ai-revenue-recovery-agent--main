@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0091",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:25:33.558274+00:00",
+    "input": {
+      "scenario_id": "PD-0091",
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "scenario_id": "PD-0091",
+      "should_investigate": true,
+      "at_risk_amount_inr": 235000,
+      "signal_summary": "Payment success rate dropped for UPI via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0091",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:25:34.067225+00:00",
+    "input": {
+      "scenario_id": "PD-0091",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "UPI",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via ICICI"
+    },
+    "output": {
+      "diagnosis": "ICICI UPI API server outage",
+      "confidence": "high",
+      "reasoning": "SERVER_ERROR indicates backend failure on ICICI's UPI endpoint, causing transaction failures."
+    },
+    "rationale": "SERVER_ERROR indicates backend failure on ICICI's UPI endpoint, causing transaction failures."
+  },
+  {
+    "scenario_id": "PD-0091",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:25:34.552598+00:00",
+    "input": {
+      "scenario_id": "PD-0091",
+      "diagnose_result": {
+        "diagnosis": "ICICI UPI API server outage",
+        "confidence": "high",
+        "reasoning": "SERVER_ERROR indicates backend failure on ICICI's UPI endpoint, causing transaction failures."
+      },
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "ICICI UPI API server is down, so routing transactions to an alternate gateway for ICICI UPI will mitigate the outage."
+    },
+    "rationale": "ICICI UPI API server is down, so routing transactions to an alternate gateway for ICICI UPI will mitigate the outage."
+  },
+  {
+    "scenario_id": "PD-0091",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:25:34.552611+00:00",
+    "input": {
+      "scenario_id": "PD-0091",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0091",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:25:34.552687+00:00",
+    "input": {
+      "scenario_id": "PD-0091",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0091-route_to_alternate_gateway",
+      "amount_recovered_inr": 235000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0091",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:25:34.552704+00:00",
+    "input": {
+      "scenario_id": "PD-0091",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 235000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0091",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:25:34.552707+00:00",
+    "input": {
+      "scenario_id": "PD-0091",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 235000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0091",
+      "at_risk_amount_inr": 235000,
+      "amount_recovered_inr": 235000,
+      "diagnosis": "ICICI UPI API server outage",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

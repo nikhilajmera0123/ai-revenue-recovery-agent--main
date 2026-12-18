@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0082",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:24:39.969973+00:00",
+    "input": {
+      "scenario_id": "PD-0082",
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "scenario_id": "PD-0082",
+      "should_investigate": true,
+      "at_risk_amount_inr": 610000,
+      "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0082",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:24:40.895011+00:00",
+    "input": {
+      "scenario_id": "PD-0082",
+      "affected_segment": {
+        "bank": "Yes Bank",
+        "method": "Netbanking",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank"
+    },
+    "output": {
+      "diagnosis": "Yes Bank Netbanking gateway timeout",
+      "confidence": "high",
+      "reasoning": "The TIMEOUT error for Netbanking via Yes Bank indicates a connectivity or processing delay on Yes Bank\u2019s side, causing transaction failures."
+    },
+    "rationale": "The TIMEOUT error for Netbanking via Yes Bank indicates a connectivity or processing delay on Yes Bank\u2019s side, causing transaction failures."
+  },
+  {
+    "scenario_id": "PD-0082",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:24:41.519979+00:00",
+    "input": {
+      "scenario_id": "PD-0082",
+      "diagnose_result": {
+        "diagnosis": "Yes Bank Netbanking gateway timeout",
+        "confidence": "high",
+        "reasoning": "The TIMEOUT error for Netbanking via Yes Bank indicates a connectivity or processing delay on Yes Bank\u2019s side, causing transaction failures."
+      },
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The incident is caused by a timeout on the Yes Bank Netbanking gateway, so routing the transaction to an alternate gateway will bypass the degraded endpoint and restore service."
+    },
+    "rationale": "The incident is caused by a timeout on the Yes Bank Netbanking gateway, so routing the transaction to an alternate gateway will bypass the degraded endpoint and restore service."
+  },
+  {
+    "scenario_id": "PD-0082",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:24:41.520000+00:00",
+    "input": {
+      "scenario_id": "PD-0082",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0082",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:24:41.520033+00:00",
+    "input": {
+      "scenario_id": "PD-0082",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0082-route_to_alternate_gateway",
+      "amount_recovered_inr": 610000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0082",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:24:41.520045+00:00",
+    "input": {
+      "scenario_id": "PD-0082",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 610000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0082",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:24:41.520050+00:00",
+    "input": {
+      "scenario_id": "PD-0082",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 610000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0082",
+      "at_risk_amount_inr": 610000,
+      "amount_recovered_inr": 610000,
+      "diagnosis": "Yes Bank Netbanking gateway timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0021",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:18:30.408241+00:00",
+    "input": {
+      "scenario_id": "PD-0021",
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "scenario_id": "PD-0021",
+      "should_investigate": true,
+      "at_risk_amount_inr": 470000,
+      "signal_summary": "Payment success rate dropped for Netbanking via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0021",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:18:32.154785+00:00",
+    "input": {
+      "scenario_id": "PD-0021",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "Netbanking",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via IDFC First"
+    },
+    "output": {
+      "diagnosis": "IDFC First netbanking API timeout",
+      "confidence": "high",
+      "reasoning": "The error code TIMEOUT for IDFC First netbanking indicates that the gateway is timing out while communicating with the bank\u2019s API, causing a drop in success rate."
+    },
+    "rationale": "The error code TIMEOUT for IDFC First netbanking indicates that the gateway is timing out while communicating with the bank\u2019s API, causing a drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0021",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:18:32.766608+00:00",
+    "input": {
+      "scenario_id": "PD-0021",
+      "diagnose_result": {
+        "diagnosis": "IDFC First netbanking API timeout",
+        "confidence": "high",
+        "reasoning": "The error code TIMEOUT for IDFC First netbanking indicates that the gateway is timing out while communicating with the bank\u2019s API, causing a drop in success rate."
+      },
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The IDFC First netbanking gateway is timing out, so routing the transaction to an alternate gateway will mitigate the degradation and maintain success rates."
+    },
+    "rationale": "The IDFC First netbanking gateway is timing out, so routing the transaction to an alternate gateway will mitigate the degradation and maintain success rates."
+  },
+  {
+    "scenario_id": "PD-0021",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:18:32.766622+00:00",
+    "input": {
+      "scenario_id": "PD-0021",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0021",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:18:32.766647+00:00",
+    "input": {
+      "scenario_id": "PD-0021",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0021-route_to_alternate_gateway",
+      "amount_recovered_inr": 470000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0021",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:18:32.766655+00:00",
+    "input": {
+      "scenario_id": "PD-0021",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 470000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0021",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:18:32.766658+00:00",
+    "input": {
+      "scenario_id": "PD-0021",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 470000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0021",
+      "at_risk_amount_inr": 470000,
+      "amount_recovered_inr": 470000,
+      "diagnosis": "IDFC First netbanking API timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0077",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:24:10.251343+00:00",
+    "input": {
+      "scenario_id": "PD-0077",
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "scenario_id": "PD-0077",
+      "should_investigate": true,
+      "at_risk_amount_inr": 235000,
+      "signal_summary": "Payment success rate dropped for EMI via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0077",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:24:10.995483+00:00",
+    "input": {
+      "scenario_id": "PD-0077",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "EMI",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via IDFC First"
+    },
+    "output": {
+      "diagnosis": "EMI request payload missing required fields for IDFC First",
+      "confidence": "high",
+      "reasoning": "BAD_REQUEST_ERROR indicates a client\u2011side validation failure; the drop in success rate for EMI via IDFC First points to a mismatch in the request payload (e.g., missing or malformed EMI parameters) after a recent API change."
+    },
+    "rationale": "BAD_REQUEST_ERROR indicates a client\u2011side validation failure; the drop in success rate for EMI via IDFC First points to a mismatch in the request payload (e.g., missing or malformed EMI parameters) after a recent API change."
+  },
+  {
+    "scenario_id": "PD-0077",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:24:11.607238+00:00",
+    "input": {
+      "scenario_id": "PD-0077",
+      "diagnose_result": {
+        "diagnosis": "EMI request payload missing required fields for IDFC First",
+        "confidence": "high",
+        "reasoning": "BAD_REQUEST_ERROR indicates a client\u2011side validation failure; the drop in success rate for EMI via IDFC First points to a mismatch in the request payload (e.g., missing or malformed EMI parameters) after a recent API change."
+      },
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The error is a BAD_REQUEST due to missing or malformed EMI parameters in the payload, indicating a client\u2011side issue that requires the merchant to update their request format."
+    },
+    "rationale": "The error is a BAD_REQUEST due to missing or malformed EMI parameters in the payload, indicating a client\u2011side issue that requires the merchant to update their request format."
+  },
+  {
+    "scenario_id": "PD-0077",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:24:11.607255+00:00",
+    "input": {
+      "scenario_id": "PD-0077",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0077",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:24:11.607285+00:00",
+    "input": {
+      "scenario_id": "PD-0077",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0077-notify_merchant_only",
+      "amount_recovered_inr": 235000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0077",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:24:11.607303+00:00",
+    "input": {
+      "scenario_id": "PD-0077",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 235000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0077",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:24:11.607307+00:00",
+    "input": {
+      "scenario_id": "PD-0077",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 235000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0077",
+      "at_risk_amount_inr": 235000,
+      "amount_recovered_inr": 235000,
+      "diagnosis": "EMI request payload missing required fields for IDFC First",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0029",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:19:18.845462+00:00",
+    "input": {
+      "scenario_id": "PD-0029",
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "scenario_id": "PD-0029",
+      "should_investigate": true,
+      "at_risk_amount_inr": 87000,
+      "signal_summary": "Payment success rate dropped for Wallet via Kotak"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0029",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:19:19.768550+00:00",
+    "input": {
+      "scenario_id": "PD-0029",
+      "affected_segment": {
+        "bank": "Kotak",
+        "method": "Wallet",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via Kotak"
+    },
+    "output": {
+      "diagnosis": "Kotak wallet server outage",
+      "confidence": "high",
+      "reasoning": "The SERVER_ERROR code indicates a server-side failure originating from Kotak\u2019s wallet endpoint, causing the drop in success rate for Wallet payments via Kotak."
+    },
+    "rationale": "The SERVER_ERROR code indicates a server-side failure originating from Kotak\u2019s wallet endpoint, causing the drop in success rate for Wallet payments via Kotak."
+  },
+  {
+    "scenario_id": "PD-0029",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:19:20.372992+00:00",
+    "input": {
+      "scenario_id": "PD-0029",
+      "diagnose_result": {
+        "diagnosis": "Kotak wallet server outage",
+        "confidence": "high",
+        "reasoning": "The SERVER_ERROR code indicates a server-side failure originating from Kotak\u2019s wallet endpoint, causing the drop in success rate for Wallet payments via Kotak."
+      },
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "Kotak wallet endpoint is experiencing a server-side outage, so routing wallet payments to an alternate gateway will mitigate the degradation."
+    },
+    "rationale": "Kotak wallet endpoint is experiencing a server-side outage, so routing wallet payments to an alternate gateway will mitigate the degradation."
+  },
+  {
+    "scenario_id": "PD-0029",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:19:20.373010+00:00",
+    "input": {
+      "scenario_id": "PD-0029",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0029",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:19:20.373046+00:00",
+    "input": {
+      "scenario_id": "PD-0029",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0029-route_to_alternate_gateway",
+      "amount_recovered_inr": 87000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0029",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:19:20.373058+00:00",
+    "input": {
+      "scenario_id": "PD-0029",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 87000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0029",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:19:20.373062+00:00",
+    "input": {
+      "scenario_id": "PD-0029",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 87000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0029",
+      "at_risk_amount_inr": 87000,
+      "amount_recovered_inr": 87000,
+      "diagnosis": "Kotak wallet server outage",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

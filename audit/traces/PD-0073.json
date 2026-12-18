@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0073",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:23:46.214244+00:00",
+    "input": {
+      "scenario_id": "PD-0073",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0073",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for UPI via Kotak"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0073",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:23:47.136297+00:00",
+    "input": {
+      "scenario_id": "PD-0073",
+      "affected_segment": {
+        "bank": "Kotak",
+        "method": "UPI",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via Kotak"
+    },
+    "output": {
+      "diagnosis": "Kotak UPI API rejecting requests due to malformed payload",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; a recent change or misconfiguration in Kotak\u2019s UPI endpoint is causing the payload to be rejected, leading to the drop in success rate."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; a recent change or misconfiguration in Kotak\u2019s UPI endpoint is causing the payload to be rejected, leading to the drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0073",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:23:47.907634+00:00",
+    "input": {
+      "scenario_id": "PD-0073",
+      "diagnose_result": {
+        "diagnosis": "Kotak UPI API rejecting requests due to malformed payload",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates client\u2011side request issues; a recent change or misconfiguration in Kotak\u2019s UPI endpoint is causing the payload to be rejected, leading to the drop in success rate."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The issue is a client\u2011side malformed payload causing BAD_REQUEST_ERROR; automated routing or retries will not resolve it, so the merchant must correct the request format."
+    },
+    "rationale": "The issue is a client\u2011side malformed payload causing BAD_REQUEST_ERROR; automated routing or retries will not resolve it, so the merchant must correct the request format."
+  },
+  {
+    "scenario_id": "PD-0073",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:23:47.907653+00:00",
+    "input": {
+      "scenario_id": "PD-0073",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0073",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:23:47.907684+00:00",
+    "input": {
+      "scenario_id": "PD-0073",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0073-notify_merchant_only",
+      "amount_recovered_inr": 120000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0073",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:23:47.907696+00:00",
+    "input": {
+      "scenario_id": "PD-0073",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 120000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0073",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:23:47.907701+00:00",
+    "input": {
+      "scenario_id": "PD-0073",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 120000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0073",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 120000,
+      "diagnosis": "Kotak UPI API rejecting requests due to malformed payload",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

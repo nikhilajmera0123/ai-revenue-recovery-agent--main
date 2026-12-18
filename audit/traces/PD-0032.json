@@ -1,0 +1,136 @@
+[
+  {
+    "scenario_id": "PD-0032",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:19:36.888078+00:00",
+    "input": {
+      "scenario_id": "PD-0032",
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "scenario_id": "PD-0032",
+      "should_investigate": true,
+      "at_risk_amount_inr": 235000,
+      "signal_summary": "Payment success rate dropped for Card via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0032",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:19:37.554043+00:00",
+    "input": {
+      "scenario_id": "PD-0032",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "Card",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for Card via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis card processing timeout",
+      "confidence": "high",
+      "reasoning": "The error code TIMEOUT for Axis card payments indicates a network or gateway timeout between Razorpay and Axis, causing the drop in success rate."
+    },
+    "rationale": "The error code TIMEOUT for Axis card payments indicates a network or gateway timeout between Razorpay and Axis, causing the drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0032",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:19:38.148081+00:00",
+    "input": {
+      "scenario_id": "PD-0032",
+      "diagnose_result": {
+        "diagnosis": "Axis card processing timeout",
+        "confidence": "high",
+        "reasoning": "The error code TIMEOUT for Axis card payments indicates a network or gateway timeout between Razorpay and Axis, causing the drop in success rate."
+      },
+      "at_risk_amount_inr": 235000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The timeout indicates a gateway\u2011level issue with Axis; routing card transactions to an alternate gateway will bypass the degraded endpoint and restore success rates."
+    },
+    "rationale": "The timeout indicates a gateway\u2011level issue with Axis; routing card transactions to an alternate gateway will bypass the degraded endpoint and restore success rates."
+  },
+  {
+    "scenario_id": "PD-0032",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:19:38.148099+00:00",
+    "input": {
+      "scenario_id": "PD-0032",
+      "is_fraud_flagged": true,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": true,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "fraud_flagged"
+    },
+    "rationale": "Gate decision: fraud_flagged; final_action=notify_merchant_only; should_escalate=True."
+  },
+  {
+    "scenario_id": "PD-0032",
+    "stage": "escalate",
+    "timestamp": "2026-08-29T03:19:38.148130+00:00",
+    "input": {
+      "scenario_id": "PD-0032",
+      "final_action": "notify_merchant_only",
+      "should_escalate": true
+    },
+    "output": {
+      "status": "escalated",
+      "notification_sent": true,
+      "notification_stub": "Merchant notified: manual review required for PD-0032 (reason: fraud_flagged)",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to escalate based on gate decision (fraud_flagged)."
+  },
+  {
+    "scenario_id": "PD-0032",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:19:38.148144+00:00",
+    "input": {
+      "scenario_id": "PD-0032",
+      "stage_status": "escalated"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": true,
+      "amount_recovered_inr": 0,
+      "final_status": "escalated"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0032",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:19:38.148148+00:00",
+    "input": {
+      "scenario_id": "PD-0032",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": true,
+        "amount_recovered_inr": 0,
+        "final_status": "escalated"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0032",
+      "at_risk_amount_inr": 235000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Axis card processing timeout",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": true,
+      "gate_reason": "fraud_flagged",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": true
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

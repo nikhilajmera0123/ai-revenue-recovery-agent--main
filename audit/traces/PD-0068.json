@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0068",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:23:15.186441+00:00",
+    "input": {
+      "scenario_id": "PD-0068",
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "scenario_id": "PD-0068",
+      "should_investigate": true,
+      "at_risk_amount_inr": 610000,
+      "signal_summary": "Payment success rate dropped for Card via Kotak"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0068",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:23:16.108307+00:00",
+    "input": {
+      "scenario_id": "PD-0068",
+      "affected_segment": {
+        "bank": "Kotak",
+        "method": "Card",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Card via Kotak"
+    },
+    "output": {
+      "diagnosis": "Kotak API integration mismatch causing BAD_REQUEST_ERROR",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates malformed requests to Kotak\u2019s payment gateway, likely due to recent API changes or incorrect request payloads from Razorpay\u2019s integration."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates malformed requests to Kotak\u2019s payment gateway, likely due to recent API changes or incorrect request payloads from Razorpay\u2019s integration."
+  },
+  {
+    "scenario_id": "PD-0068",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:23:16.801106+00:00",
+    "input": {
+      "scenario_id": "PD-0068",
+      "diagnose_result": {
+        "diagnosis": "Kotak API integration mismatch causing BAD_REQUEST_ERROR",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates malformed requests to Kotak\u2019s payment gateway, likely due to recent API changes or incorrect request payloads from Razorpay\u2019s integration."
+      },
+      "at_risk_amount_inr": 610000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "BAD_REQUEST_ERROR indicates malformed requests from Razorpay to Kotak\u2019s gateway, requiring merchant-side integration fixes rather than automated routing or retry."
+    },
+    "rationale": "BAD_REQUEST_ERROR indicates malformed requests from Razorpay to Kotak\u2019s gateway, requiring merchant-side integration fixes rather than automated routing or retry."
+  },
+  {
+    "scenario_id": "PD-0068",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:23:16.801127+00:00",
+    "input": {
+      "scenario_id": "PD-0068",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0068",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:23:16.801157+00:00",
+    "input": {
+      "scenario_id": "PD-0068",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0068-notify_merchant_only",
+      "amount_recovered_inr": 610000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0068",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:23:16.801167+00:00",
+    "input": {
+      "scenario_id": "PD-0068",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 610000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0068",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:23:16.801171+00:00",
+    "input": {
+      "scenario_id": "PD-0068",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 610000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0068",
+      "at_risk_amount_inr": 610000,
+      "amount_recovered_inr": 610000,
+      "diagnosis": "Kotak API integration mismatch causing BAD_REQUEST_ERROR",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

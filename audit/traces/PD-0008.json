@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0008",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:17:12.498501+00:00",
+    "input": {
+      "scenario_id": "PD-0008",
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "scenario_id": "PD-0008",
+      "should_investigate": true,
+      "at_risk_amount_inr": 15000,
+      "signal_summary": "Payment success rate dropped for Wallet via ICICI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0008",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:17:13.402888+00:00",
+    "input": {
+      "scenario_id": "PD-0008",
+      "affected_segment": {
+        "bank": "ICICI",
+        "method": "Wallet",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via ICICI"
+    },
+    "output": {
+      "diagnosis": "ICICI wallet API failure",
+      "confidence": "high",
+      "reasoning": "SERVER_ERROR indicates a server-side failure in the ICICI wallet integration, causing a drop in success rate for wallet payments."
+    },
+    "rationale": "SERVER_ERROR indicates a server-side failure in the ICICI wallet integration, causing a drop in success rate for wallet payments."
+  },
+  {
+    "scenario_id": "PD-0008",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:17:14.225746+00:00",
+    "input": {
+      "scenario_id": "PD-0008",
+      "diagnose_result": {
+        "diagnosis": "ICICI wallet API failure",
+        "confidence": "high",
+        "reasoning": "SERVER_ERROR indicates a server-side failure in the ICICI wallet integration, causing a drop in success rate for wallet payments."
+      },
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The ICICI wallet API is experiencing a server-side failure, indicating a gateway degradation; routing to an alternate gateway will mitigate the impact."
+    },
+    "rationale": "The ICICI wallet API is experiencing a server-side failure, indicating a gateway degradation; routing to an alternate gateway will mitigate the impact."
+  },
+  {
+    "scenario_id": "PD-0008",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:17:14.225760+00:00",
+    "input": {
+      "scenario_id": "PD-0008",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0008",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:17:14.225785+00:00",
+    "input": {
+      "scenario_id": "PD-0008",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0008-route_to_alternate_gateway",
+      "amount_recovered_inr": 15000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0008",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:17:14.225794+00:00",
+    "input": {
+      "scenario_id": "PD-0008",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 15000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0008",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:17:14.225798+00:00",
+    "input": {
+      "scenario_id": "PD-0008",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 15000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0008",
+      "at_risk_amount_inr": 15000,
+      "amount_recovered_inr": 15000,
+      "diagnosis": "ICICI wallet API failure",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

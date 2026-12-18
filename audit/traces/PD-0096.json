@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0096",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:26:02.713341+00:00",
+    "input": {
+      "scenario_id": "PD-0096",
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "scenario_id": "PD-0096",
+      "should_investigate": true,
+      "at_risk_amount_inr": 470000,
+      "signal_summary": "Payment success rate dropped for UPI via Yes Bank"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0096",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:26:03.327491+00:00",
+    "input": {
+      "scenario_id": "PD-0096",
+      "affected_segment": {
+        "bank": "Yes Bank",
+        "method": "UPI",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via Yes Bank"
+    },
+    "output": {
+      "diagnosis": "Yes Bank UPI API timeout due to service degradation",
+      "confidence": "high",
+      "reasoning": "The TIMEOUT error on UPI transactions for Yes Bank indicates the bank\u2019s UPI endpoint is not responding in time, pointing to a service or network bottleneck on Yes Bank\u2019s side."
+    },
+    "rationale": "The TIMEOUT error on UPI transactions for Yes Bank indicates the bank\u2019s UPI endpoint is not responding in time, pointing to a service or network bottleneck on Yes Bank\u2019s side."
+  },
+  {
+    "scenario_id": "PD-0096",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:26:03.839245+00:00",
+    "input": {
+      "scenario_id": "PD-0096",
+      "diagnose_result": {
+        "diagnosis": "Yes Bank UPI API timeout due to service degradation",
+        "confidence": "high",
+        "reasoning": "The TIMEOUT error on UPI transactions for Yes Bank indicates the bank\u2019s UPI endpoint is not responding in time, pointing to a service or network bottleneck on Yes Bank\u2019s side."
+      },
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Yes Bank UPI endpoint is timing out, indicating a service degradation on that specific gateway; routing to an alternate gateway will bypass the degraded service and restore transaction flow."
+    },
+    "rationale": "The Yes Bank UPI endpoint is timing out, indicating a service degradation on that specific gateway; routing to an alternate gateway will bypass the degraded service and restore transaction flow."
+  },
+  {
+    "scenario_id": "PD-0096",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:26:03.839264+00:00",
+    "input": {
+      "scenario_id": "PD-0096",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0096",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:26:03.839310+00:00",
+    "input": {
+      "scenario_id": "PD-0096",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0096-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0096",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:26:03.839323+00:00",
+    "input": {
+      "scenario_id": "PD-0096",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0096",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:26:03.839329+00:00",
+    "input": {
+      "scenario_id": "PD-0096",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0096",
+      "at_risk_amount_inr": 470000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Yes Bank UPI API timeout due to service degradation",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

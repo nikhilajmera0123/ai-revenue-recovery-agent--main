@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0005",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:16:54.360065+00:00",
+    "input": {
+      "scenario_id": "PD-0005",
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "scenario_id": "PD-0005",
+      "should_investigate": true,
+      "at_risk_amount_inr": 87000,
+      "signal_summary": "Payment success rate dropped for EMI via Kotak"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0005",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:16:55.179372+00:00",
+    "input": {
+      "scenario_id": "PD-0005",
+      "affected_segment": {
+        "bank": "Kotak",
+        "method": "EMI",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via Kotak"
+    },
+    "output": {
+      "diagnosis": "Invalid EMI request payload for Kotak",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates the request was malformed, likely due to missing or incorrect EMI parameters for Kotak, causing the drop in success rate."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates the request was malformed, likely due to missing or incorrect EMI parameters for Kotak, causing the drop in success rate."
+  },
+  {
+    "scenario_id": "PD-0005",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:16:55.896124+00:00",
+    "input": {
+      "scenario_id": "PD-0005",
+      "diagnose_result": {
+        "diagnosis": "Invalid EMI request payload for Kotak",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates the request was malformed, likely due to missing or incorrect EMI parameters for Kotak, causing the drop in success rate."
+      },
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The issue is a malformed EMI request payload specific to Kotak, indicating a merchant configuration problem that requires the merchant to correct the request parameters."
+    },
+    "rationale": "The issue is a malformed EMI request payload specific to Kotak, indicating a merchant configuration problem that requires the merchant to correct the request parameters."
+  },
+  {
+    "scenario_id": "PD-0005",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:16:55.896141+00:00",
+    "input": {
+      "scenario_id": "PD-0005",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0005",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:16:55.896172+00:00",
+    "input": {
+      "scenario_id": "PD-0005",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0005-notify_merchant_only",
+      "amount_recovered_inr": 87000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0005",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:16:55.896181+00:00",
+    "input": {
+      "scenario_id": "PD-0005",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 87000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0005",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:16:55.896184+00:00",
+    "input": {
+      "scenario_id": "PD-0005",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 87000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0005",
+      "at_risk_amount_inr": 87000,
+      "amount_recovered_inr": 87000,
+      "diagnosis": "Invalid EMI request payload for Kotak",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0058",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:22:16.761266+00:00",
+    "input": {
+      "scenario_id": "PD-0058",
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "scenario_id": "PD-0058",
+      "should_investigate": true,
+      "at_risk_amount_inr": 87000,
+      "signal_summary": "Payment success rate dropped for Card via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0058",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:22:17.213713+00:00",
+    "input": {
+      "scenario_id": "PD-0058",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "Card",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Card via IDFC First"
+    },
+    "output": {
+      "diagnosis": "Gateway service outage for IDFC First card processing",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR indicates that the payment request could not be processed by the IDFC First card gateway, pointing to an outage or connectivity issue at the gateway level."
+    },
+    "rationale": "The GATEWAY_ERROR indicates that the payment request could not be processed by the IDFC First card gateway, pointing to an outage or connectivity issue at the gateway level."
+  },
+  {
+    "scenario_id": "PD-0058",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:22:17.842033+00:00",
+    "input": {
+      "scenario_id": "PD-0058",
+      "diagnose_result": {
+        "diagnosis": "Gateway service outage for IDFC First card processing",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR indicates that the payment request could not be processed by the IDFC First card gateway, pointing to an outage or connectivity issue at the gateway level."
+      },
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The IDFC First card gateway is experiencing an outage, so routing the transaction to an alternate gateway will bypass the degraded service and restore payment flow."
+    },
+    "rationale": "The IDFC First card gateway is experiencing an outage, so routing the transaction to an alternate gateway will bypass the degraded service and restore payment flow."
+  },
+  {
+    "scenario_id": "PD-0058",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:22:17.842048+00:00",
+    "input": {
+      "scenario_id": "PD-0058",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0058",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:22:17.842079+00:00",
+    "input": {
+      "scenario_id": "PD-0058",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": false,
+      "mock_reference_id": "MOCK-PD-0058-route_to_alternate_gateway",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0058",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:22:17.842102+00:00",
+    "input": {
+      "scenario_id": "PD-0058",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 0,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0058",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:22:17.842105+00:00",
+    "input": {
+      "scenario_id": "PD-0058",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 0,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0058",
+      "at_risk_amount_inr": 87000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "Gateway service outage for IDFC First card processing",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

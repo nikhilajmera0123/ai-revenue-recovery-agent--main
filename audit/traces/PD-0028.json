@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0028",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:19:12.802764+00:00",
+    "input": {
+      "scenario_id": "PD-0028",
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "scenario_id": "PD-0028",
+      "should_investigate": true,
+      "at_risk_amount_inr": 42000,
+      "signal_summary": "Payment success rate dropped for Wallet via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0028",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:19:13.522042+00:00",
+    "input": {
+      "scenario_id": "PD-0028",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "Wallet",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via IDFC First"
+    },
+    "output": {
+      "diagnosis": "IDFC First wallet integration error causing BAD_REQUEST",
+      "confidence": "high",
+      "reasoning": "The BAD_REQUEST_ERROR indicates malformed or missing request parameters to the IDFC First wallet endpoint, pointing to an integration issue rather than a network or backend failure."
+    },
+    "rationale": "The BAD_REQUEST_ERROR indicates malformed or missing request parameters to the IDFC First wallet endpoint, pointing to an integration issue rather than a network or backend failure."
+  },
+  {
+    "scenario_id": "PD-0028",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:19:14.341760+00:00",
+    "input": {
+      "scenario_id": "PD-0028",
+      "diagnose_result": {
+        "diagnosis": "IDFC First wallet integration error causing BAD_REQUEST",
+        "confidence": "high",
+        "reasoning": "The BAD_REQUEST_ERROR indicates malformed or missing request parameters to the IDFC First wallet endpoint, pointing to an integration issue rather than a network or backend failure."
+      },
+      "at_risk_amount_inr": 42000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "The BAD_REQUEST indicates a malformed request to the IDFC First wallet endpoint, pointing to an integration/configuration issue that requires merchant-side fixes rather than automated routing or retry."
+    },
+    "rationale": "The BAD_REQUEST indicates a malformed request to the IDFC First wallet endpoint, pointing to an integration/configuration issue that requires merchant-side fixes rather than automated routing or retry."
+  },
+  {
+    "scenario_id": "PD-0028",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:19:14.341780+00:00",
+    "input": {
+      "scenario_id": "PD-0028",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0028",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:19:14.341814+00:00",
+    "input": {
+      "scenario_id": "PD-0028",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0028-notify_merchant_only",
+      "amount_recovered_inr": 42000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0028",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:19:14.341843+00:00",
+    "input": {
+      "scenario_id": "PD-0028",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 42000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0028",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:19:14.341850+00:00",
+    "input": {
+      "scenario_id": "PD-0028",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 42000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0028",
+      "at_risk_amount_inr": 42000,
+      "amount_recovered_inr": 42000,
+      "diagnosis": "IDFC First wallet integration error causing BAD_REQUEST",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

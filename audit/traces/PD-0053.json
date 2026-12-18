@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0053",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:21:46.845116+00:00",
+    "input": {
+      "scenario_id": "PD-0053",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0053",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0053",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:21:47.942448+00:00",
+    "input": {
+      "scenario_id": "PD-0053",
+      "affected_segment": {
+        "bank": "Yes Bank",
+        "method": "Netbanking",
+        "error_code": "BAD_REQUEST_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank"
+    },
+    "output": {
+      "diagnosis": "Malformed request to Yes Bank Netbanking API",
+      "confidence": "high",
+      "reasoning": "BAD_REQUEST_ERROR indicates a client\u2011side request issue; likely due to missing or invalid parameters in the payload sent to Yes Bank's Netbanking endpoint."
+    },
+    "rationale": "BAD_REQUEST_ERROR indicates a client\u2011side request issue; likely due to missing or invalid parameters in the payload sent to Yes Bank's Netbanking endpoint."
+  },
+  {
+    "scenario_id": "PD-0053",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:21:48.352148+00:00",
+    "input": {
+      "scenario_id": "PD-0053",
+      "diagnose_result": {
+        "diagnosis": "Malformed request to Yes Bank Netbanking API",
+        "confidence": "high",
+        "reasoning": "BAD_REQUEST_ERROR indicates a client\u2011side request issue; likely due to missing or invalid parameters in the payload sent to Yes Bank's Netbanking endpoint."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "notify_merchant_only",
+      "reasoning": "Malformed request to Yes Bank Netbanking API indicates a client\u2011side payload issue; merchant must correct the request parameters."
+    },
+    "rationale": "Malformed request to Yes Bank Netbanking API indicates a client\u2011side payload issue; merchant must correct the request parameters."
+  },
+  {
+    "scenario_id": "PD-0053",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:21:48.352166+00:00",
+    "input": {
+      "scenario_id": "PD-0053",
+      "is_fraud_flagged": false,
+      "decide_action": "notify_merchant_only",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=notify_merchant_only; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0053",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:21:48.352214+00:00",
+    "input": {
+      "scenario_id": "PD-0053",
+      "final_action": "notify_merchant_only",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "notify_merchant_only",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0053-notify_merchant_only",
+      "amount_recovered_inr": 120000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0053",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:21:48.352231+00:00",
+    "input": {
+      "scenario_id": "PD-0053",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 120000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0053",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:21:48.352236+00:00",
+    "input": {
+      "scenario_id": "PD-0053",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 120000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0053",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 120000,
+      "diagnosis": "Malformed request to Yes Bank Netbanking API",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

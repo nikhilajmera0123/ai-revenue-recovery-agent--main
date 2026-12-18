@@ -1,0 +1,136 @@
+[
+  {
+    "scenario_id": "PD-0099",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:26:21.223024+00:00",
+    "input": {
+      "scenario_id": "PD-0099",
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "scenario_id": "PD-0099",
+      "should_investigate": true,
+      "at_risk_amount_inr": 470000,
+      "signal_summary": "Payment success rate dropped for Card via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0099",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:26:21.735827+00:00",
+    "input": {
+      "scenario_id": "PD-0099",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "Card",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Card via IDFC First"
+    },
+    "output": {
+      "diagnosis": "IDFC First card gateway outage",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR indicates a failure to reach the IDFC First card processing gateway, causing a drop in success rate for all card transactions with that bank."
+    },
+    "rationale": "The GATEWAY_ERROR indicates a failure to reach the IDFC First card processing gateway, causing a drop in success rate for all card transactions with that bank."
+  },
+  {
+    "scenario_id": "PD-0099",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:26:22.373317+00:00",
+    "input": {
+      "scenario_id": "PD-0099",
+      "diagnose_result": {
+        "diagnosis": "IDFC First card gateway outage",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR indicates a failure to reach the IDFC First card processing gateway, causing a drop in success rate for all card transactions with that bank."
+      },
+      "at_risk_amount_inr": 470000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The outage is specific to the IDFC First card gateway; routing traffic to an alternate gateway will restore transaction success for affected cards."
+    },
+    "rationale": "The outage is specific to the IDFC First card gateway; routing traffic to an alternate gateway will restore transaction success for affected cards."
+  },
+  {
+    "scenario_id": "PD-0099",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:26:22.373331+00:00",
+    "input": {
+      "scenario_id": "PD-0099",
+      "is_fraud_flagged": true,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": true,
+      "final_action": "notify_merchant_only",
+      "gate_reason": "fraud_flagged"
+    },
+    "rationale": "Gate decision: fraud_flagged; final_action=notify_merchant_only; should_escalate=True."
+  },
+  {
+    "scenario_id": "PD-0099",
+    "stage": "escalate",
+    "timestamp": "2026-08-29T03:26:22.373343+00:00",
+    "input": {
+      "scenario_id": "PD-0099",
+      "final_action": "notify_merchant_only",
+      "should_escalate": true
+    },
+    "output": {
+      "status": "escalated",
+      "notification_sent": true,
+      "notification_stub": "Merchant notified: manual review required for PD-0099 (reason: fraud_flagged)",
+      "amount_recovered_inr": 0
+    },
+    "rationale": "Case routed to escalate based on gate decision (fraud_flagged)."
+  },
+  {
+    "scenario_id": "PD-0099",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:26:22.373353+00:00",
+    "input": {
+      "scenario_id": "PD-0099",
+      "stage_status": "escalated"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": true,
+      "amount_recovered_inr": 0,
+      "final_status": "escalated"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0099",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:26:22.373357+00:00",
+    "input": {
+      "scenario_id": "PD-0099",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": true,
+        "amount_recovered_inr": 0,
+        "final_status": "escalated"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0099",
+      "at_risk_amount_inr": 470000,
+      "amount_recovered_inr": 0,
+      "diagnosis": "IDFC First card gateway outage",
+      "action_taken": "notify_merchant_only",
+      "was_escalated": true,
+      "gate_reason": "fraud_flagged",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": true
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

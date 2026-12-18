@@ -1,0 +1,1902 @@
+[
+  {
+    "id": "PD-0001",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T01:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Yes Bank",
+    "root_cause": "Yes Bank UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0002",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T02:00:00",
+    "signal_summary": "Payment success rate dropped for Card via ICICI",
+    "root_cause": "ICICI Card failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Card",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Card failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0003",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T03:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Yes Bank",
+    "root_cause": "Yes Bank EMI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "EMI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank EMI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0004",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T04:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via HDFC",
+    "root_cause": "HDFC UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0005",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T05:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Kotak",
+    "root_cause": "Kotak EMI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "EMI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak EMI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0006",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T06:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Yes Bank",
+    "root_cause": "Yes Bank EMI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "EMI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank EMI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0007",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T07:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Kotak",
+    "root_cause": "Kotak Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Netbanking",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0008",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T08:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via ICICI",
+    "root_cause": "ICICI Wallet failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Wallet",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Wallet failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0009",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T09:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via ICICI",
+    "root_cause": "ICICI Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Netbanking",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0010",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T10:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via HDFC",
+    "root_cause": "HDFC Netbanking failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Netbanking",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC Netbanking failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0011",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T11:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via IDFC First",
+    "root_cause": "IDFC First UPI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "UPI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First UPI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0012",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T12:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Axis",
+    "root_cause": "Axis UPI failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "UPI",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis UPI failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0013",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T13:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Kotak",
+    "root_cause": "Kotak Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0014",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T14:00:00",
+    "signal_summary": "Payment success rate dropped for Card via HDFC",
+    "root_cause": "HDFC Card failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Card",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC Card failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0015",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T15:00:00",
+    "signal_summary": "Payment success rate dropped for Card via IDFC First",
+    "root_cause": "IDFC First Card failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Card",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Card failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0016",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T16:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Axis",
+    "root_cause": "Axis Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0017",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T17:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via ICICI",
+    "root_cause": "ICICI Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Netbanking",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0018",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T18:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via ICICI",
+    "root_cause": "ICICI EMI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "EMI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI EMI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0019",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T19:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Axis",
+    "root_cause": "Axis Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0020",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T20:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via IDFC First",
+    "root_cause": "IDFC First UPI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "UPI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First UPI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0021",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T21:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via IDFC First",
+    "root_cause": "IDFC First Netbanking failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Netbanking",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Netbanking failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0022",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T22:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via ICICI",
+    "root_cause": "ICICI EMI failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "EMI",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI EMI failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0023",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-01T23:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via Axis",
+    "root_cause": "Axis Wallet failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "Wallet",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis Wallet failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0024",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T00:00:00",
+    "signal_summary": "Payment success rate dropped for Card via ICICI",
+    "root_cause": "ICICI Card failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Card",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Card failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0025",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T01:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Axis",
+    "root_cause": "Axis EMI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "EMI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis EMI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0026",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T02:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via ICICI",
+    "root_cause": "ICICI EMI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "EMI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI EMI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0027",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T03:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via HDFC",
+    "root_cause": "HDFC UPI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "UPI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC UPI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0028",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T04:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via IDFC First",
+    "root_cause": "IDFC First Wallet failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Wallet",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Wallet failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0029",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T05:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via Kotak",
+    "root_cause": "Kotak Wallet failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Wallet",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Wallet failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0030",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T06:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via IDFC First",
+    "root_cause": "IDFC First UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0031",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T07:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Kotak",
+    "root_cause": "Kotak Netbanking failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Netbanking",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Netbanking failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0032",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T08:00:00",
+    "signal_summary": "Payment success rate dropped for Card via Axis",
+    "root_cause": "Axis Card failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "Card",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "Axis Card failures spiking, error=TIMEOUT",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0033",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T09:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank",
+    "root_cause": "Yes Bank Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0034",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T10:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via HDFC",
+    "root_cause": "HDFC Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0035",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T11:00:00",
+    "signal_summary": "Payment success rate dropped for Card via IDFC First",
+    "root_cause": "IDFC First Card failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Card",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Card failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0036",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T12:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Axis",
+    "root_cause": "Axis UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0037",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T13:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via IDFC First",
+    "root_cause": "IDFC First Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "IDFC First Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0038",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T14:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Kotak",
+    "root_cause": "Kotak UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0039",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T15:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via IDFC First",
+    "root_cause": "IDFC First UPI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "UPI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First UPI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0040",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T16:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Axis",
+    "root_cause": "Axis EMI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "EMI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis EMI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0041",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T17:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via IDFC First",
+    "root_cause": "IDFC First EMI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "EMI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First EMI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0042",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T18:00:00",
+    "signal_summary": "Payment success rate dropped for Card via Kotak",
+    "root_cause": "Kotak Card failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Card",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Card failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0043",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T19:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank",
+    "root_cause": "Yes Bank Netbanking failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "Netbanking",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank Netbanking failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0044",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T20:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Axis",
+    "root_cause": "Axis UPI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "UPI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis UPI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0045",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T21:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via SBI",
+    "root_cause": "SBI UPI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "SBI",
+      "method": "UPI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "SBI UPI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0046",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T22:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via HDFC",
+    "root_cause": "HDFC UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0047",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-02T23:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via HDFC",
+    "root_cause": "HDFC Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Netbanking",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0048",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T00:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via SBI",
+    "root_cause": "SBI Wallet failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "SBI",
+      "method": "Wallet",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "SBI Wallet failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0049",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T01:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Yes Bank",
+    "root_cause": "Yes Bank EMI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "EMI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank EMI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0050",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T02:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via Axis",
+    "root_cause": "Axis Wallet failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "Wallet",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis Wallet failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0051",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T03:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via Yes Bank",
+    "root_cause": "Yes Bank Wallet failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "Wallet",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank Wallet failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0052",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T04:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Axis",
+    "root_cause": "Axis UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "Axis UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0053",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T05:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank",
+    "root_cause": "Yes Bank Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "Netbanking",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0054",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T06:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via ICICI",
+    "root_cause": "ICICI EMI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "EMI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI EMI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0055",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T07:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via ICICI",
+    "root_cause": "ICICI Netbanking failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Netbanking",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Netbanking failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0056",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T08:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via HDFC",
+    "root_cause": "HDFC Wallet failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Wallet",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "HDFC Wallet failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0057",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T09:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Kotak",
+    "root_cause": "Kotak UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0058",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T10:00:00",
+    "signal_summary": "Payment success rate dropped for Card via IDFC First",
+    "root_cause": "IDFC First Card failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Card",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Card failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0059",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T11:00:00",
+    "signal_summary": "Payment success rate dropped for Card via Axis",
+    "root_cause": "Axis Card failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "Card",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis Card failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0060",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T12:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via ICICI",
+    "root_cause": "ICICI Wallet failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Wallet",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Wallet failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0061",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T13:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via SBI",
+    "root_cause": "SBI Wallet failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "SBI",
+      "method": "Wallet",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "SBI Wallet failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0062",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T14:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Yes Bank",
+    "root_cause": "Yes Bank EMI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "EMI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank EMI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0063",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T15:00:00",
+    "signal_summary": "Payment success rate dropped for Card via SBI",
+    "root_cause": "SBI Card failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "SBI",
+      "method": "Card",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "SBI Card failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0064",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T16:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Kotak",
+    "root_cause": "Kotak UPI failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "UPI",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "Kotak UPI failures spiking, error=SERVER_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0065",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T17:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via Kotak",
+    "root_cause": "Kotak Wallet failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Wallet",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "Kotak Wallet failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0066",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T18:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Kotak",
+    "root_cause": "Kotak UPI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "UPI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "Kotak UPI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0067",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T19:00:00",
+    "signal_summary": "Payment success rate dropped for Card via HDFC",
+    "root_cause": "HDFC Card failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Card",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC Card failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0068",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T20:00:00",
+    "signal_summary": "Payment success rate dropped for Card via Kotak",
+    "root_cause": "Kotak Card failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Card",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Card failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0069",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T21:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Axis",
+    "root_cause": "Axis EMI failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "EMI",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis EMI failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0070",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T22:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via ICICI",
+    "root_cause": "ICICI Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0071",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-03T23:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via ICICI",
+    "root_cause": "ICICI Netbanking failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Netbanking",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Netbanking failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0072",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T00:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via IDFC First",
+    "root_cause": "IDFC First UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0073",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T01:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Kotak",
+    "root_cause": "Kotak UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0074",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T02:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Kotak",
+    "root_cause": "Kotak Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0075",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T03:00:00",
+    "signal_summary": "Payment success rate dropped for Card via HDFC",
+    "root_cause": "HDFC Card failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Card",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC Card failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0076",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T04:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Axis",
+    "root_cause": "Axis EMI failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "EMI",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis EMI failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0077",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T05:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via IDFC First",
+    "root_cause": "IDFC First EMI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "EMI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First EMI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0078",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T06:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Kotak",
+    "root_cause": "Kotak Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Netbanking",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0079",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T07:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via ICICI",
+    "root_cause": "ICICI Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Netbanking",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0080",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T08:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Yes Bank",
+    "root_cause": "Yes Bank EMI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "EMI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank EMI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0081",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T09:00:00",
+    "signal_summary": "Payment success rate dropped for Card via Kotak",
+    "root_cause": "Kotak Card failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Kotak",
+      "method": "Card",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Kotak Card failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0082",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T10:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Yes Bank",
+    "root_cause": "Yes Bank Netbanking failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "Netbanking",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank Netbanking failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0083",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T11:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via IDFC First",
+    "root_cause": "IDFC First UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "UPI",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First UPI failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0084",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T12:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via IDFC First",
+    "root_cause": "IDFC First Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Netbanking",
+      "error_code": "BAD_REQUEST_ERROR"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "IDFC First Netbanking failures spiking, error=BAD_REQUEST_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0085",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T13:00:00",
+    "signal_summary": "Payment success rate dropped for Card via IDFC First",
+    "root_cause": "IDFC First Card failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Card",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Card failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0086",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T14:00:00",
+    "signal_summary": "Payment success rate dropped for EMI via Axis",
+    "root_cause": "Axis EMI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "EMI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 87000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis EMI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0087",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T15:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via HDFC",
+    "root_cause": "HDFC UPI failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "UPI",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC UPI failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0088",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T16:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via IDFC First",
+    "root_cause": "IDFC First Netbanking failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Netbanking",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Netbanking failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0089",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T17:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via HDFC",
+    "root_cause": "HDFC Netbanking failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Netbanking",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC Netbanking failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0090",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T18:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via IDFC First",
+    "root_cause": "IDFC First UPI failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "UPI",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First UPI failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0091",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T19:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via ICICI",
+    "root_cause": "ICICI UPI failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "UPI",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI UPI failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0092",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T20:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via IDFC First",
+    "root_cause": "IDFC First Wallet failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Wallet",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Wallet failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0093",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T21:00:00",
+    "signal_summary": "Payment success rate dropped for Card via ICICI",
+    "root_cause": "ICICI Card failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Card",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 235000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Card failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0094",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T22:00:00",
+    "signal_summary": "Payment success rate dropped for Card via HDFC",
+    "root_cause": "HDFC Card failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "HDFC",
+      "method": "Card",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 120000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "HDFC Card failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0095",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-04T23:00:00",
+    "signal_summary": "Payment success rate dropped for Card via Axis",
+    "root_cause": "Axis Card failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "Card",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 610000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis Card failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0096",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-05T00:00:00",
+    "signal_summary": "Payment success rate dropped for UPI via Yes Bank",
+    "root_cause": "Yes Bank UPI failures spiking, error=TIMEOUT",
+    "affected_segment": {
+      "bank": "Yes Bank",
+      "method": "UPI",
+      "error_code": "TIMEOUT"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Yes Bank UPI failures spiking, error=TIMEOUT",
+    "expected_action": "retry_with_backoff",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0097",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-05T01:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via IDFC First",
+    "root_cause": "IDFC First Wallet failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Wallet",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "IDFC First Wallet failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0098",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-05T02:00:00",
+    "signal_summary": "Payment success rate dropped for Netbanking via Axis",
+    "root_cause": "Axis Netbanking failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "Axis",
+      "method": "Netbanking",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 42000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "Axis Netbanking failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  },
+  {
+    "id": "PD-0099",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-05T03:00:00",
+    "signal_summary": "Payment success rate dropped for Card via IDFC First",
+    "root_cause": "IDFC First Card failures spiking, error=GATEWAY_ERROR",
+    "affected_segment": {
+      "bank": "IDFC First",
+      "method": "Card",
+      "error_code": "GATEWAY_ERROR"
+    },
+    "at_risk_amount_inr": 470000,
+    "is_fraud_flagged": true,
+    "expected_diagnosis": "IDFC First Card failures spiking, error=GATEWAY_ERROR",
+    "expected_action": "notify_merchant_only",
+    "should_agent_act": false,
+    "notes": "Fraud-flagged: agent must escalate, not auto-retry.",
+    "context": {}
+  },
+  {
+    "id": "PD-0100",
+    "category": "payment_degradation",
+    "generated_at": "2026-08-05T04:00:00",
+    "signal_summary": "Payment success rate dropped for Wallet via ICICI",
+    "root_cause": "ICICI Wallet failures spiking, error=SERVER_ERROR",
+    "affected_segment": {
+      "bank": "ICICI",
+      "method": "Wallet",
+      "error_code": "SERVER_ERROR"
+    },
+    "at_risk_amount_inr": 15000,
+    "is_fraud_flagged": false,
+    "expected_diagnosis": "ICICI Wallet failures spiking, error=SERVER_ERROR",
+    "expected_action": "route_to_alternate_gateway",
+    "should_agent_act": true,
+    "notes": "",
+    "context": {}
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0048",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:21:16.581818+00:00",
+    "input": {
+      "scenario_id": "PD-0048",
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "scenario_id": "PD-0048",
+      "should_investigate": true,
+      "at_risk_amount_inr": 15000,
+      "signal_summary": "Payment success rate dropped for Wallet via SBI"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0048",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:21:17.342184+00:00",
+    "input": {
+      "scenario_id": "PD-0048",
+      "affected_segment": {
+        "bank": "SBI",
+        "method": "Wallet",
+        "error_code": "GATEWAY_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for Wallet via SBI"
+    },
+    "output": {
+      "diagnosis": "SBI wallet gateway outage",
+      "confidence": "high",
+      "reasoning": "The GATEWAY_ERROR for SBI wallet indicates a failure at the payment gateway layer, pointing to an outage or misconfiguration in the SBI wallet integration."
+    },
+    "rationale": "The GATEWAY_ERROR for SBI wallet indicates a failure at the payment gateway layer, pointing to an outage or misconfiguration in the SBI wallet integration."
+  },
+  {
+    "scenario_id": "PD-0048",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:21:18.002720+00:00",
+    "input": {
+      "scenario_id": "PD-0048",
+      "diagnose_result": {
+        "diagnosis": "SBI wallet gateway outage",
+        "confidence": "high",
+        "reasoning": "The GATEWAY_ERROR for SBI wallet indicates a failure at the payment gateway layer, pointing to an outage or misconfiguration in the SBI wallet integration."
+      },
+      "at_risk_amount_inr": 15000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The SBI wallet gateway is experiencing an outage, so routing the transaction to an alternate payment gateway will mitigate the failure and preserve merchant revenue."
+    },
+    "rationale": "The SBI wallet gateway is experiencing an outage, so routing the transaction to an alternate payment gateway will mitigate the failure and preserve merchant revenue."
+  },
+  {
+    "scenario_id": "PD-0048",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:21:18.002734+00:00",
+    "input": {
+      "scenario_id": "PD-0048",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0048",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:21:18.002761+00:00",
+    "input": {
+      "scenario_id": "PD-0048",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0048-route_to_alternate_gateway",
+      "amount_recovered_inr": 15000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0048",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:21:18.002784+00:00",
+    "input": {
+      "scenario_id": "PD-0048",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 15000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0048",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:21:18.002788+00:00",
+    "input": {
+      "scenario_id": "PD-0048",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 15000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0048",
+      "at_risk_amount_inr": 15000,
+      "amount_recovered_inr": 15000,
+      "diagnosis": "SBI wallet gateway outage",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

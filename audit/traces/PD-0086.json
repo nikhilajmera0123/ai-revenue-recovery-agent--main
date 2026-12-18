@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0086",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:25:03.628473+00:00",
+    "input": {
+      "scenario_id": "PD-0086",
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "scenario_id": "PD-0086",
+      "should_investigate": true,
+      "at_risk_amount_inr": 87000,
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0086",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:25:04.450202+00:00",
+    "input": {
+      "scenario_id": "PD-0086",
+      "affected_segment": {
+        "bank": "Axis",
+        "method": "EMI",
+        "error_code": "TIMEOUT"
+      },
+      "signal_summary": "Payment success rate dropped for EMI via Axis"
+    },
+    "output": {
+      "diagnosis": "Axis EMI gateway timeout",
+      "confidence": "high",
+      "reasoning": "The error code TIMEOUT for EMI payments via Axis indicates that the Axis EMI processing endpoint is timing out, likely due to network latency or backend overload on the Axis side."
+    },
+    "rationale": "The error code TIMEOUT for EMI payments via Axis indicates that the Axis EMI processing endpoint is timing out, likely due to network latency or backend overload on the Axis side."
+  },
+  {
+    "scenario_id": "PD-0086",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:25:05.040393+00:00",
+    "input": {
+      "scenario_id": "PD-0086",
+      "diagnose_result": {
+        "diagnosis": "Axis EMI gateway timeout",
+        "confidence": "high",
+        "reasoning": "The error code TIMEOUT for EMI payments via Axis indicates that the Axis EMI processing endpoint is timing out, likely due to network latency or backend overload on the Axis side."
+      },
+      "at_risk_amount_inr": 87000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The Axis EMI gateway is timing out, indicating a degraded bank endpoint; routing to an alternate gateway mitigates the timeout and restores service."
+    },
+    "rationale": "The Axis EMI gateway is timing out, indicating a degraded bank endpoint; routing to an alternate gateway mitigates the timeout and restores service."
+  },
+  {
+    "scenario_id": "PD-0086",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:25:05.040412+00:00",
+    "input": {
+      "scenario_id": "PD-0086",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0086",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:25:05.040445+00:00",
+    "input": {
+      "scenario_id": "PD-0086",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0086-route_to_alternate_gateway",
+      "amount_recovered_inr": 87000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0086",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:25:05.040456+00:00",
+    "input": {
+      "scenario_id": "PD-0086",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 87000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=True, action_correct=False."
+  },
+  {
+    "scenario_id": "PD-0086",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:25:05.040461+00:00",
+    "input": {
+      "scenario_id": "PD-0086",
+      "verify_result": {
+        "diagnosis_correct": true,
+        "action_correct": false,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 87000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0086",
+      "at_risk_amount_inr": 87000,
+      "amount_recovered_inr": 87000,
+      "diagnosis": "Axis EMI gateway timeout",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": true,
+      "action_correct": false,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]

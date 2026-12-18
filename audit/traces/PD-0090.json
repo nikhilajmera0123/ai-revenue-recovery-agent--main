@@ -1,0 +1,137 @@
+[
+  {
+    "scenario_id": "PD-0090",
+    "stage": "detect",
+    "timestamp": "2026-08-29T03:25:27.580529+00:00",
+    "input": {
+      "scenario_id": "PD-0090",
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "scenario_id": "PD-0090",
+      "should_investigate": true,
+      "at_risk_amount_inr": 120000,
+      "signal_summary": "Payment success rate dropped for UPI via IDFC First"
+    },
+    "rationale": "Evaluated scenario schema and at-risk amount threshold."
+  },
+  {
+    "scenario_id": "PD-0090",
+    "stage": "diagnose",
+    "timestamp": "2026-08-29T03:25:28.408559+00:00",
+    "input": {
+      "scenario_id": "PD-0090",
+      "affected_segment": {
+        "bank": "IDFC First",
+        "method": "UPI",
+        "error_code": "SERVER_ERROR"
+      },
+      "signal_summary": "Payment success rate dropped for UPI via IDFC First"
+    },
+    "output": {
+      "diagnosis": "IDFC First UPI API backend failure",
+      "confidence": "high",
+      "reasoning": "The SERVER_ERROR code indicates a 5xx response from IDFC First\u2019s UPI endpoint, pointing to a server-side outage or malfunction on their side."
+    },
+    "rationale": "The SERVER_ERROR code indicates a 5xx response from IDFC First\u2019s UPI endpoint, pointing to a server-side outage or malfunction on their side."
+  },
+  {
+    "scenario_id": "PD-0090",
+    "stage": "decide",
+    "timestamp": "2026-08-29T03:25:29.051773+00:00",
+    "input": {
+      "scenario_id": "PD-0090",
+      "diagnose_result": {
+        "diagnosis": "IDFC First UPI API backend failure",
+        "confidence": "high",
+        "reasoning": "The SERVER_ERROR code indicates a 5xx response from IDFC First\u2019s UPI endpoint, pointing to a server-side outage or malfunction on their side."
+      },
+      "at_risk_amount_inr": 120000
+    },
+    "output": {
+      "action": "route_to_alternate_gateway",
+      "reasoning": "The 5xx SERVER_ERROR from IDFC First\u2019s UPI endpoint indicates a backend outage, so routing the transaction to an alternate gateway is the most effective recovery action."
+    },
+    "rationale": "The 5xx SERVER_ERROR from IDFC First\u2019s UPI endpoint indicates a backend outage, so routing the transaction to an alternate gateway is the most effective recovery action."
+  },
+  {
+    "scenario_id": "PD-0090",
+    "stage": "gate",
+    "timestamp": "2026-08-29T03:25:29.051788+00:00",
+    "input": {
+      "scenario_id": "PD-0090",
+      "is_fraud_flagged": false,
+      "decide_action": "route_to_alternate_gateway",
+      "decide_llm_error": false
+    },
+    "output": {
+      "should_escalate": false,
+      "final_action": "route_to_alternate_gateway",
+      "gate_reason": "approved"
+    },
+    "rationale": "Gate decision: approved; final_action=route_to_alternate_gateway; should_escalate=False."
+  },
+  {
+    "scenario_id": "PD-0090",
+    "stage": "execute",
+    "timestamp": "2026-08-29T03:25:29.051813+00:00",
+    "input": {
+      "scenario_id": "PD-0090",
+      "final_action": "route_to_alternate_gateway",
+      "should_escalate": false
+    },
+    "output": {
+      "status": "executed",
+      "executed_action": "route_to_alternate_gateway",
+      "execution_succeeded": true,
+      "mock_reference_id": "MOCK-PD-0090-route_to_alternate_gateway",
+      "amount_recovered_inr": 120000
+    },
+    "rationale": "Case routed to execute based on gate decision (approved)."
+  },
+  {
+    "scenario_id": "PD-0090",
+    "stage": "verify",
+    "timestamp": "2026-08-29T03:25:29.051821+00:00",
+    "input": {
+      "scenario_id": "PD-0090",
+      "stage_status": "executed"
+    },
+    "output": {
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null,
+      "amount_recovered_inr": 120000,
+      "final_status": "executed"
+    },
+    "rationale": "Scored diagnosis_correct=False, action_correct=True."
+  },
+  {
+    "scenario_id": "PD-0090",
+    "stage": "report",
+    "timestamp": "2026-08-29T03:25:29.051824+00:00",
+    "input": {
+      "scenario_id": "PD-0090",
+      "verify_result": {
+        "diagnosis_correct": false,
+        "action_correct": true,
+        "fraud_correctly_held_back": null,
+        "amount_recovered_inr": 120000,
+        "final_status": "executed"
+      }
+    },
+    "output": {
+      "scenario_id": "PD-0090",
+      "at_risk_amount_inr": 120000,
+      "amount_recovered_inr": 120000,
+      "diagnosis": "IDFC First UPI API backend failure",
+      "action_taken": "route_to_alternate_gateway",
+      "was_escalated": false,
+      "gate_reason": "approved",
+      "diagnosis_correct": false,
+      "action_correct": true,
+      "fraud_correctly_held_back": null
+    },
+    "rationale": "Assembled final per-scenario case summary."
+  }
+]
